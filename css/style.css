@@ -287,3 +287,61 @@ body.menu-open{overflow:hidden}
   .site-header .menu-toggle .menu-toggle-label{font-size:14px}
   .site-header .menu-toggle .hamburger-icon{width:32px;height:25px}
 }
+
+/* Simpler anniversary navigation and authentic brand social icons */
+.anniversary-menu-links{
+  display:block;
+  width:100%;
+  max-width:790px;
+  margin:36px 0 0;
+  padding:22px 0 0;
+  background:none;
+  border:0;
+  border-top:1px solid rgba(255,255,255,.3);
+  border-radius:0;
+}
+.anniversary-menu-links .anniversary-simple-title{
+  margin:0 0 15px;
+  color:#e7ebed;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  line-height:1.5;
+  text-transform:uppercase;
+}
+.anniversary-menu-links .anniversary-menu-items{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px 36px;
+}
+.mobile-nav .anniversary-menu-links .anniversary-menu-items a{
+  display:inline-block;
+  width:auto;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  color:#fff;
+  white-space:normal;
+  font-size:16px;
+  line-height:1.5;
+  font-weight:600;
+  text-decoration:none;
+  transition:color .2s ease;
+}
+.mobile-nav .anniversary-menu-links .anniversary-menu-items a:hover,
+.mobile-nav .anniversary-menu-links .anniversary-menu-items a:focus-visible{
+  color:#ffb198;
+  padding:0!important;
+}
+.menu-socials{display:flex;align-items:center;justify-content:center;gap:24px;margin:auto auto 0;padding:28px 0 6px}
+.menu-socials a{display:flex;align-items:center;justify-content:center;width:34px;height:36px;color:#a6b0b7;padding:0!important;background:none;border:0!important;line-height:1}
+.menu-socials a svg{display:block;width:30px;height:30px;fill:currentColor}
+.menu-socials a:hover,.menu-socials a:focus-visible{color:#fff}
+@media(max-width:680px){
+  .anniversary-menu-links{margin:28px 0 0;padding:20px 0 0}
+  .anniversary-menu-links .anniversary-menu-items{gap:10px 24px}
+  .mobile-nav .anniversary-menu-links .anniversary-menu-items a{font-size:14px}
+  .menu-socials{gap:21px;padding-top:24px}
+  .menu-socials a svg{width:27px;height:27px}
+}
