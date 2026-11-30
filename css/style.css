@@ -465,10 +465,10 @@ body.video-open{overflow:hidden}
 .dbfl-footer-contact span{font-size:20px;color:#f15a24}
 .dbfl-footer-contact:hover{background:#3a4248}
 .dbfl-footer-navigation{display:grid;grid-template-columns:1fr 2fr;gap:8vw;padding:58px 0 62px;border-bottom:1px solid rgba(255,255,255,.2)}
-.dbfl-footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.dbfl-footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:30px}
 .dbfl-footer-brand a{display:inline-block}
 .dbfl-footer-logo{width:233px;max-width:100%;height:auto}
-.dbfl-footer-slogan{width:215px;max-width:100%;height:auto}
+.dbfl-footer-slogan{width:233px;max-width:100%;height:auto}
 .dbfl-footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
 .dbfl-footer-links>div{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
 .dbfl-footer-links h3{margin:0 0 7px;font-size:13px;font-weight:800;color:#fff}
