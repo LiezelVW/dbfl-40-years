@@ -385,3 +385,55 @@ body.menu-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.people-feature-photo{transform:none}.people-video-dialog,.people-play-icon{transition:none}}
 
 body.video-open{overflow:hidden}
+
+/* Full-bleed editorial people feature, with cinematic DBFL grading */
+.people-refresh{padding:110px 0 0!important;overflow:hidden}
+.people-refresh>.section-heading{margin:0 auto 54px;width:calc(100% - 14vw);max-width:1600px}
+.people-refresh>.section-heading h2{max-width:1100px}
+.people-feature{width:100%;min-height:100vh;min-height:100svh;isolation:isolate;background:#1a2932}
+.people-feature-photo{
+  inset:-1%;
+  background-image:url('../assets/images/why-work-dbfl-walking.jpg'),url('../assets/images/dbfl-team-town-hall-2026.jpg');
+  background-size:cover;
+  background-position:center center;
+  filter:saturate(.77) contrast(1.09) brightness(.78);
+  transform:scale(1.045);
+}
+.people-feature:before{
+  z-index:1;
+  background:
+    linear-gradient(90deg,rgba(13,25,33,.88) 0%,rgba(16,28,35,.64) 31%,rgba(22,31,37,.16) 68%,rgba(21,27,32,.08) 100%),
+    linear-gradient(0deg,rgba(12,21,28,.76) 0%,rgba(22,31,37,0) 58%),
+    radial-gradient(ellipse at 91% 101%,rgba(241,90,36,.46) 0%,rgba(241,90,36,.12) 34%,transparent 67%);
+}
+.people-feature:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 47% 45%,transparent 35%,rgba(8,15,20,.25) 100%);mix-blend-mode:multiply}
+.people-feature-content{min-height:100vh;min-height:100svh;width:100%;max-width:none;padding:clamp(60px,8vh,105px) 7vw clamp(36px,6vh,70px)}
+.people-feature-heading{max-width:680px}
+.people-feature-heading h3{font-size:clamp(54px,7vw,118px);max-width:700px}
+.people-feature-heading>p:last-child{max-width:590px}
+.people-video-launch{margin-top:auto;gap:22px;border:0!important;box-shadow:none!important;background:transparent!important;outline:none}
+.people-video-launch:focus-visible{outline:2px solid #fff;outline-offset:8px}
+.people-play-icon{background:rgba(255,255,255,.08);width:100px;height:100px}
+.people-video-launch:hover .people-play-icon{background:var(--orange)}
+.people-feature-index{margin-top:22px}
+@media(min-width:1051px){.people-feature-photo{background-position:center 43%}}
+@media(max-width:900px){
+  .people-refresh{padding-top:85px!important}
+  .people-refresh>.section-heading{width:88%;margin-bottom:38px}
+  .people-feature{min-height:760px;min-height:100svh}
+  .people-feature-content{min-height:760px;min-height:100svh;padding:50px 6vw 40px}
+  .people-feature-photo{background-position:52% center}
+  .people-feature:before{background:linear-gradient(90deg,rgba(13,25,33,.82),rgba(17,29,36,.34) 80%),linear-gradient(0deg,rgba(12,21,28,.76),transparent 65%),radial-gradient(ellipse at 100% 100%,rgba(241,90,36,.28),transparent 60%)}
+}
+@media(max-width:680px){
+  .people-refresh{padding-top:74px!important}
+  .people-refresh>.section-heading{margin-bottom:30px}
+  .people-feature{min-height:680px;min-height:100svh}
+  .people-feature-content{min-height:680px;min-height:100svh;padding:45px 6vw 32px}
+  .people-feature-heading h3{font-size:clamp(51px,12vw,76px)}
+  .people-feature-heading>p:last-child{font-size:15px;line-height:1.55}
+  .people-play-icon{width:78px;height:78px}
+  .people-video-launch{gap:15px}
+  .people-feature-index{align-self:flex-start}
+  .people-feature-photo{background-position:51% center}
+}
