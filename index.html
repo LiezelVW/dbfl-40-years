@@ -220,18 +220,57 @@
       </div>
     </section>
 
-    <section class="people section" id="people">
+    <section class="people section people-refresh" id="people" aria-labelledby="peopleTitle">
       <div class="section-heading reveal">
         <p class="eyebrow dark">The People Behind DBFL</p>
-        <h2>Forty years shaped by expertise and collaboration.</h2>
+        <h2 id="peopleTitle">Forty years shaped by people.</h2>
+        <p class="body-copy">The next chapter belongs to the people who will shape it.</p>
       </div>
-      <div class="principles-grid reveal">
-        <article><span>01</span><h3>Win work</h3><p>Each partner took responsibility for finding clients and building trusted relationships.</p></article>
-        <article><span>02</span><h3>Stay accessible</h3><p>Clients received direct access to experienced leaders and practical advice.</p></article>
-        <article><span>03</span><h3>Share responsibility</h3><p>Experienced input remained close to every project and every client.</p></article>
-        <article><span>04</span><h3>Keep evolving</h3><p>The practice adapted its disciplines, locations and services as Ireland changed.</p></article>
+
+      <div class="people-feature reveal">
+        <div class="people-feature-photo" role="img" aria-label="DBFL colleagues together at the 2026 town hall"></div>
+        <div class="people-feature-content">
+          <div class="people-feature-heading">
+            <p class="eyebrow">Life at DBFL</p>
+            <h3>Why work at DBFL?</h3>
+            <p>We foster a workplace culture that values collaboration, inclusivity and continuous learning.</p>
+          </div>
+          <button class="people-video-launch" id="peopleVideoLaunch" type="button" aria-label="Play Life at DBFL video">
+            <span class="people-play-icon" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M25 17L47 32L25 47V17Z" fill="currentColor"/></svg></span>
+            <span>Life at DBFL <small>Watch our film</small></span>
+          </button>
+          <span class="people-feature-index">40 YEARS OF PEOPLE &amp; PROGRESS</span>
+        </div>
+      </div>
+
+      <div class="people-careers">
+        <article class="people-career-card reveal">
+          <span class="people-card-index">01 / EXPLORE</span>
+          <h3>Careers at DBFL</h3>
+          <p>Explore opportunities to grow, contribute and make a difference in a collaborative engineering practice.</p>
+          <a href="https://www.dbfl.ie/careers/" target="_blank" rel="noopener noreferrer">Explore careers <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="people-career-card reveal">
+          <span class="people-card-index">02 / DEVELOP</span>
+          <h3>Graduate Development Programme</h3>
+          <p>Structured mentorship, technical development and real project experience on the journey towards chartership.</p>
+          <a href="https://www.dbfl.ie/graduate-development-programme/" target="_blank" rel="noopener noreferrer">Graduate programme <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="people-career-card reveal">
+          <span class="people-card-index">03 / BEGIN</span>
+          <h3>Early Career Programme</h3>
+          <p>Discover engineering in practice through hands-on experience, teamwork and support from experienced colleagues.</p>
+          <a href="https://www.dbfl.ie/careers/early-career-programme/" target="_blank" rel="noopener noreferrer">Early career programme <span aria-hidden="true">↗</span></a>
+        </article>
       </div>
     </section>
+
+    <div class="people-video-dialog" id="peopleVideoDialog" role="dialog" aria-modal="true" aria-label="Life at DBFL video" aria-hidden="true" inert>
+      <div class="people-video-dialog-inner">
+        <button class="people-video-close" id="peopleVideoClose" type="button" aria-label="Close video">Close <span aria-hidden="true">×</span></button>
+        <div class="people-video-frame" id="peopleVideoFrame"></div>
+      </div>
+    </div>
 
     <section class="future section" id="future">
       <div class="future-image"></div>
