@@ -277,3 +277,13 @@ body.menu-open{overflow:hidden}
 .site-header .menu-toggle:focus{outline:none;box-shadow:none}
 .site-header .menu-toggle:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:2px}
 @media(max-width:680px){.site-header .menu-toggle{min-width:0;padding:8px 0}}
+
+/* Refined compact MENU treatment, matching supplied reference */
+.site-header .menu-toggle{display:inline-flex!important;align-items:center;gap:12px;padding:8px 0;color:#fff}
+.site-header .menu-toggle .menu-toggle-label{font-size:15px;line-height:1;font-weight:800;letter-spacing:0;text-transform:uppercase}
+.site-header .menu-toggle .hamburger-icon{width:36px;height:28px;display:block!important;flex:none}
+@media(max-width:680px){
+  .site-header .menu-toggle{gap:9px}
+  .site-header .menu-toggle .menu-toggle-label{font-size:14px}
+  .site-header .menu-toggle .hamburger-icon{width:32px;height:25px}
+}
