@@ -345,3 +345,43 @@ body.menu-open{overflow:hidden}
   .menu-socials{gap:21px;padding-top:24px}
   .menu-socials a svg{width:27px;height:27px}
 }
+
+/* Forty years: immersive people and career pathways */
+.people-refresh{padding-bottom:0;background:#fff}
+.people-refresh .section-heading{max-width:980px;margin-bottom:50px}
+.people-refresh .section-heading .body-copy{margin:0;color:#66737c;max-width:760px;font-size:18px;line-height:1.75}
+.people-feature{position:relative;min-height:clamp(470px,57vw,700px);overflow:hidden;background:#2c3942;color:#fff}
+.people-feature-photo{position:absolute;inset:0;background:url('../assets/images/dbfl-team-town-hall-2026.jpg') center 43%/cover no-repeat;transform:scale(1.015)}
+.people-feature:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,29,36,.85),rgba(25,34,41,.48) 56%,rgba(20,29,36,.35)),linear-gradient(0deg,rgba(20,29,36,.65),transparent 40%)}
+.people-feature-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:inherit;padding:clamp(38px,5vw,86px) clamp(30px,7vw,125px)}
+.people-feature-heading{max-width:800px}
+.people-feature-heading h3{margin:0 0 16px;font-size:clamp(46px,6.1vw,96px);line-height:.98;font-weight:800;letter-spacing:-.055em}
+.people-feature-heading>p:last-child{max-width:640px;margin:0;color:rgba(255,255,255,.92);font-size:clamp(16px,1.35vw,22px);line-height:1.65}
+.people-video-launch{display:inline-flex;align-items:center;gap:22px;margin-top:54px;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer}
+.people-play-icon{display:grid;place-items:center;width:108px;height:108px;border:2px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(255,255,255,.06);transition:transform .25s,background .25s}
+.people-play-icon svg{width:53px;height:53px;margin-left:5px}
+.people-video-launch:hover .people-play-icon,.people-video-launch:focus-visible .people-play-icon{transform:scale(1.07);background:var(--orange)}
+.people-video-launch>span:last-child{font-size:19px;font-weight:800;line-height:1.4}
+.people-video-launch small{display:block;margin-top:5px;font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:600;opacity:.8}
+.people-feature-index{align-self:flex-end;margin-top:30px;font-size:10px;font-weight:700;letter-spacing:.17em}
+.people-careers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f2f4f4;border-bottom:1px solid #d5dadc}
+.people-career-card{display:flex;flex-direction:column;min-height:340px;padding:44px clamp(28px,3vw,60px) 38px;border-right:1px solid #d0d6d9}
+.people-career-card:last-child{border-right:0}
+.people-card-index{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:.14em}
+.people-career-card h3{max-width:430px;margin:42px 0 15px;color:#19232a;font-size:clamp(23px,2.1vw,31px);letter-spacing:-.035em;line-height:1.16}
+.people-career-card p{max-width:460px;margin:0 0 26px;color:#5d6972;font-size:14px;line-height:1.75}
+.people-career-card a{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:420px;margin-top:auto;padding-top:18px;border-top:1px solid #b8c2c7;color:#273741;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.045em}
+.people-career-card a span{color:var(--orange);font-size:22px;font-weight:500;transition:transform .2s}
+.people-career-card a:hover span{transform:translate(3px,-3px)}
+.people-video-dialog{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:rgba(12,21,28,.94);padding:24px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s}
+.people-video-dialog.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.people-video-dialog-inner{width:min(1100px,100%);display:flex;flex-direction:column;gap:14px}
+.people-video-close{align-self:flex-end;border:0;background:none;color:#fff;cursor:pointer;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.people-video-close span{font-size:28px;vertical-align:middle;margin-left:8px;font-weight:400}
+.people-video-frame{width:100%;aspect-ratio:16/9;background:#152128}
+.people-video-frame iframe{width:100%;height:100%;border:0}
+@media(max-width:900px){.people-careers{grid-template-columns:1fr}.people-career-card{min-height:260px;padding:35px 7vw;border-right:0;border-bottom:1px solid #d0d6d9}.people-career-card h3{margin-top:24px}.people-feature-content{padding:48px 7vw}}
+@media(max-width:680px){.people-refresh .section-heading{margin-bottom:35px}.people-feature{min-height:540px}.people-feature-heading h3{font-size:clamp(42px,11vw,65px)}.people-feature-content{padding:42px 6vw}.people-play-icon{width:82px;height:82px}.people-play-icon svg{width:44px;height:44px}.people-video-launch{gap:16px;margin-top:40px}.people-video-launch>span:last-child{font-size:16px}.people-career-card{min-height:250px;padding:35px 6vw}.people-video-dialog{padding:12px}}
+@media(prefers-reduced-motion:reduce){.people-feature-photo{transform:none}.people-video-dialog,.people-play-icon{transition:none}}
+
+body.video-open{overflow:hidden}
