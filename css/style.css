@@ -437,3 +437,18 @@ body.video-open{overflow:hidden}
   .people-feature-index{align-self:flex-start}
   .people-feature-photo{background-position:51% center}
 }
+
+/* Subtle floating header: let hero imagery show through */
+.site-header{
+  background:linear-gradient(180deg,rgba(36,49,58,.60) 0%,rgba(36,49,58,.28) 54%,rgba(36,49,58,0) 100%);
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.site-header.is-scrolled{
+  background:rgba(69,85,95,.78);
+  box-shadow:0 6px 24px rgba(17,26,34,.10);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
