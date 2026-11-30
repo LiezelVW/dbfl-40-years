@@ -15,31 +15,47 @@
     <a class="brand" href="#home" aria-label="DBFL 40 Years home">
       <img src="assets/logos/dbfl-40-white.svg" alt="DBFL 40 Years" />
     </a>
-
-    <nav class="desktop-nav" aria-label="Primary navigation">
-      <a href="#story">Our Story</a>
-      <a href="#timeline">Timeline</a>
-      <a href="#projects">Projects</a>
-      <a href="#people">People</a>
-      <a href="#future">Looking Forward</a>
-      <a href="dbfl.html">DBFL Website</a>
-      <a class="nav-admin" href="admin.html">Editor Demo</a>
-    </nav>
-
-    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
-      <span></span><span></span><span></span>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
+      <span class="menu-toggle-label">MENU</span>
+      <span class="hamburger-icon" aria-hidden="true"><i></i><i></i></span>
     </button>
   </header>
 
-  <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
-    <a href="#story">Our Story</a>
-    <a href="#timeline">Timeline</a>
-    <a href="#projects">Projects</a>
-    <a href="#people">People</a>
-    <a href="#future">Looking Forward</a>
-    <a href="dbfl.html">DBFL Website</a>
-    <a href="admin.html">Editor Demo</a>
-  </nav>
+  <div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Website navigation" aria-hidden="true" inert>
+    <div class="menu-overlay-top">
+      <a class="overlay-brand" href="#home" aria-label="DBFL 40 Years home"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL 40 Years" /></a>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Close menu"><span>CLOSE</span><span class="close-x" aria-hidden="true"></span></button>
+    </div>
+    <div class="overlay-menu-content">
+      <form class="menu-search" id="menuSearch" role="search" action="https://www.dbfl.ie/" method="get">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.8" cy="10.8" r="7.5"/><path d="m16.5 16.5 5 5"/></svg>
+        <input type="search" name="s" aria-label="Search DBFL website" placeholder="SEARCH" />
+      </form>
+      <nav class="overlay-links" aria-label="DBFL primary navigation">
+        <a href="https://www.dbfl.ie/about-us/">About Us</a>
+        <a href="#projects">Projects</a>
+        <a href="https://www.dbfl.ie/what-we-do/">What We Do</a>
+        <a href="https://www.dbfl.ie/news-insights/">News &amp; Insights</a>
+        <a href="https://www.dbfl.ie/careers/">Careers</a>
+        <a href="https://www.dbfl.ie/sustainability/">Sustainability</a>
+        <a href="https://www.dbfl.ie/equity-diversity-and-inclusion/">Equity, Diversity and Inclusion</a>
+        <a href="https://www.dbfl.ie/contact/">Contact DBFL</a>
+      </nav>
+      <div class="anniversary-menu-links" aria-label="DBFL 40 Years sections">
+        <span>Explore 40 Years</span>
+        <a href="#story">Our Story</a>
+        <a href="#timeline">Timeline</a>
+        <a href="#people">People</a>
+        <a href="#future">Looking Forward</a>
+      </div>
+    </div>
+    <div class="menu-socials" aria-label="Social profiles">
+      <a href="https://www.linkedin.com/company/dbfl-consulting-engineers/" aria-label="DBFL on LinkedIn" target="_blank" rel="noopener noreferrer">in</a>
+      <a href="https://www.tiktok.com/" aria-label="TikTok" target="_blank" rel="noopener noreferrer">♪</a>
+      <a href="https://www.instagram.com/" aria-label="Instagram" target="_blank" rel="noopener noreferrer">◎</a>
+      <a href="https://vimeo.com/" aria-label="Vimeo" target="_blank" rel="noopener noreferrer">v</a>
+    </div>
+  </div>
 
   <main>
     <section class="hero" id="home" aria-label="DBFL 40 Years hero slider">
