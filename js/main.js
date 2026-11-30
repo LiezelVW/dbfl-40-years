@@ -198,3 +198,42 @@ officePins.forEach(pin => pin.addEventListener('click', () => {
   if (matchingItem) matchingItem.scrollIntoView({block:'nearest',behavior:'smooth'});
 }));
 setActiveOffice('dublin');
+
+// Life at DBFL: load the existing DBFL Vimeo film only when requested.
+const peopleVideoLaunch=document.getElementById('peopleVideoLaunch');
+const peopleVideoDialog=document.getElementById('peopleVideoDialog');
+const peopleVideoClose=document.getElementById('peopleVideoClose');
+const peopleVideoFrame=document.getElementById('peopleVideoFrame');
+if(peopleVideoLaunch&&peopleVideoDialog&&peopleVideoClose&&peopleVideoFrame){
+  let videoReturnFocus=null;
+  function closePeopleVideo(){
+    peopleVideoDialog.classList.remove('is-open');
+    peopleVideoDialog.setAttribute('aria-hidden','true');
+    peopleVideoDialog.inert=true;
+    peopleVideoFrame.replaceChildren();
+    document.body.classList.remove('video-open');
+    if(videoReturnFocus)videoReturnFocus.focus();
+  }
+  peopleVideoLaunch.addEventListener('click',()=>{
+    videoReturnFocus=document.activeElement;
+    const frame=document.createElement('iframe');
+    frame.src='https://player.vimeo.com/video/1153988565?autoplay=1';
+    frame.title='Life at DBFL';
+    frame.allow='autoplay; fullscreen; picture-in-picture';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    peopleVideoFrame.replaceChildren(frame);
+    peopleVideoDialog.inert=false;
+    peopleVideoDialog.classList.add('is-open');
+    peopleVideoDialog.setAttribute('aria-hidden','false');
+    document.body.classList.add('video-open');
+    peopleVideoClose.focus();
+  });
+  peopleVideoClose.addEventListener('click',closePeopleVideo);
+  peopleVideoDialog.addEventListener('click',event=>{if(event.target===peopleVideoDialog)closePeopleVideo();});
+  document.addEventListener('keydown',event=>{
+    if(!peopleVideoDialog.classList.contains('is-open'))return;
+    if(event.key==='Escape'){closePeopleVideo();}
+    if(event.key==='Tab'){event.preventDefault();peopleVideoClose.focus();}
+  });
+}
