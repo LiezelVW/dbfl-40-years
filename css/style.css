@@ -257,3 +257,23 @@ body.menu-open{overflow:hidden}
   .anniversary-menu-items{grid-template-columns:1fr}
   .anniversary-menu-heading{gap:14px}
 }
+
+/* Unboxed menu trigger; only keyboard focus receives a visible ring. */
+.site-header .menu-toggle,
+.site-header .menu-toggle:hover,
+.site-header .menu-toggle:active{
+  min-width:0;
+  min-height:0;
+  padding:8px 0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  outline:none;
+  appearance:none;
+  -webkit-appearance:none;
+}
+.site-header .menu-toggle:hover{background:transparent}
+.site-header .menu-toggle:focus{outline:none;box-shadow:none}
+.site-header .menu-toggle:focus-visible{outline:2px solid #fff;outline-offset:6px;border-radius:2px}
+@media(max-width:680px){.site-header .menu-toggle{min-width:0;padding:8px 0}}
