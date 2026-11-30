@@ -230,3 +230,30 @@ body.menu-open{overflow:hidden}
   .close-x{transform:scale(.8)}
 }
 @media(prefers-reduced-motion:reduce){.mobile-nav{transition:none}}
+
+/* Header/menu refinements: DBFL grey, crisp icon, anniversary section */
+.site-header{background:linear-gradient(90deg,rgba(69,85,95,.98) 0%,rgba(69,85,95,.94) 56%,rgba(69,85,95,.65) 100%);box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.site-header.is-scrolled{background:rgba(69,85,95,.97)}
+.site-header .menu-toggle{gap:15px;min-width:132px;border:1px solid rgba(255,255,255,.67);background:rgba(69,85,95,.18);border-radius:0}
+.site-header .menu-toggle .menu-toggle-label{display:block;width:auto;height:auto;margin:0;background:transparent;line-height:1;font-size:15px;letter-spacing:0}
+.site-header .menu-toggle .hamburger-icon{display:block!important;flex:none;width:34px;height:28px;margin:0;color:#fff;overflow:visible}
+.mobile-nav{background:#45555f}
+.anniversary-menu-links{display:block;width:min(760px,100%);margin:28px 0 10px 0;padding:24px 28px 26px;background:rgba(12,27,36,.16);border:1px solid rgba(255,255,255,.22);border-left:3px solid var(--orange);border-radius:0}
+.anniversary-menu-heading{display:flex;align-items:center;gap:18px;margin-bottom:20px}
+.anniversary-menu-number{font-size:clamp(46px,4.2vw,64px);line-height:.95;font-weight:800;letter-spacing:-.09em;color:var(--orange)}
+.anniversary-menu-heading>div{display:flex;flex-direction:column;gap:6px}
+.anniversary-menu-heading .anniversary-menu-overline{display:block;width:auto;font-size:10px;font-weight:700;letter-spacing:.2em;color:#e4e9ec;text-transform:uppercase}
+.anniversary-menu-heading strong{font-size:clamp(17px,1.7vw,23px);font-weight:700;letter-spacing:-.025em;color:#fff}
+.anniversary-menu-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}
+.mobile-nav .anniversary-menu-items a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0!important;margin:0!important;border:0!important;border-top:1px solid rgba(255,255,255,.24)!important;color:#f1f4f5;font-size:14px;font-weight:600;transition:color .2s,padding-left .2s}
+.mobile-nav .anniversary-menu-items a span{display:inline;color:#f1a083;font-size:17px;font-weight:400}
+.mobile-nav .anniversary-menu-items a:hover,.mobile-nav .anniversary-menu-items a:focus-visible{color:#ffad90;padding-left:4px!important}
+@media(min-width:1000px){.overlay-menu-content{width:min(800px,100%)}}
+@media(max-width:680px){
+  .site-header .menu-toggle{min-width:110px;gap:8px;padding:9px}
+  .site-header .menu-toggle .menu-toggle-label{font-size:12px}
+  .site-header .menu-toggle .hamburger-icon{width:26px;height:24px}
+  .anniversary-menu-links{margin:24px 0 6px;padding:20px 19px}
+  .anniversary-menu-items{grid-template-columns:1fr}
+  .anniversary-menu-heading{gap:14px}
+}
