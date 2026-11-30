@@ -180,3 +180,53 @@ footer{background:#182128;color:#fff;padding:34px 7vw;display:flex;align-items:c
 .office-milestones li.is-active strong{font-weight:800}
 @keyframes officePulse{0%{box-shadow:0 0 0 0 rgba(241,90,36,.28)}70%{box-shadow:0 0 0 12px rgba(241,90,36,0),0 0 0 21px rgba(241,90,36,0)}100%{box-shadow:0 0 0 0 rgba(241,90,36,0)}}
 @media(prefers-reduced-motion:reduce){.office-map-pin.is-active{animation:none}}
+
+
+/* DBFL website navigation refresh - 40th anniversary */
+.site-header{height:82px;padding:0 6.4vw;background:linear-gradient(90deg,rgba(241,90,36,.94) 0%,rgba(241,90,36,.7) 43%,rgba(241,90,36,.18) 100%);border-bottom:0;z-index:110}
+.site-header.is-scrolled{height:76px;background:linear-gradient(90deg,rgba(241,90,36,.97),rgba(67,66,63,.85));backdrop-filter:blur(10px)}
+.site-header .brand img{width:181px;max-height:62px}
+.site-header .menu-toggle{display:inline-flex!important;align-items:center;justify-content:center;gap:14px;min-height:60px;padding:9px 10px 9px 14px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.09);color:#fff;font-size:15px;font-weight:800;cursor:pointer}
+.site-header .menu-toggle:hover,.site-header .menu-toggle:focus-visible{background:rgba(255,255,255,.2)}
+.menu-toggle-label{display:block}
+.hamburger-icon{display:flex;flex-direction:column;justify-content:center;gap:7px;width:28px;height:28px}
+.hamburger-icon i{display:block;width:28px;height:1.5px;background:#fff;margin:0}
+.mobile-nav{position:fixed!important;inset:0!important;z-index:150!important;display:flex!important;flex-direction:column;width:100%;height:100vh;height:100dvh;padding:18px 4.4vw 24px;background:#35444d;color:#fff;overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:none!important;pointer-events:none;transition:opacity .28s ease,visibility .28s ease}
+.mobile-nav.is-open{opacity:1;visibility:visible;pointer-events:auto}
+.menu-overlay-top{display:flex;align-items:flex-start;justify-content:space-between}
+.overlay-brand img{width:183px;height:auto;max-height:60px}
+.menu-close{display:inline-flex;align-items:center;gap:14px;background:none;color:#fff;border:0;padding:0;font-size:16px;font-weight:800;cursor:pointer}
+.close-x{position:relative;width:38px;height:38px;display:inline-block}
+.close-x:before,.close-x:after{content:"";position:absolute;top:18px;left:-3px;width:45px;height:2px;background:#fff;transform:rotate(45deg)}
+.close-x:after{transform:rotate(-45deg)}
+.menu-close:hover,.menu-close:focus-visible{color:#ffb39a}
+.overlay-menu-content{width:min(720px,100%);padding:48px 0 20px}
+.menu-search{display:flex;align-items:center;gap:11px;width:min(410px,100%);height:50px;padding:0 14px;background:#fff;border-radius:28px;color:#c5c8ca}
+.menu-search svg{width:21px;height:21px;flex:none}
+.menu-search input{border:0;outline:none;width:100%;background:transparent;color:#45555f;font:700 15px "Montserrat",Arial,sans-serif}
+.menu-search input::placeholder{color:#717e87;opacity:1}
+.overlay-links{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin:20px 0 0;padding-left:44px}
+.mobile-nav .overlay-links a{display:block;width:fit-content;padding:9px 0 11px;margin:0;border-bottom:1px solid transparent;color:#fff;font-size:clamp(18px,1.7vw,25px);font-weight:750;line-height:1.6;transition:color .2s,border-color .2s}
+.mobile-nav .overlay-links a:hover,.mobile-nav .overlay-links a:focus-visible{color:#ffab8b;border-color:#ffab8b}
+.anniversary-menu-links{display:flex;flex-wrap:wrap;gap:9px 22px;align-items:center;margin:26px 0 0 44px;padding-top:18px;border-top:1px solid rgba(255,255,255,.22)}
+.anniversary-menu-links span{width:100%;font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#ffab8b}
+.mobile-nav .anniversary-menu-links a{padding:3px 0;border:0;color:#e4e9ec;font-size:13px;font-weight:600}
+.mobile-nav .anniversary-menu-links a:hover{color:#ffab8b}
+.menu-socials{display:flex;justify-content:center;gap:25px;margin:auto auto 0;padding-top:15px}
+.menu-socials a{display:grid;place-items:center;width:34px;height:34px;color:#9da9b0;font-size:26px;font-weight:800;padding:0!important;border:0!important}
+.menu-socials a:hover,.menu-socials a:focus-visible{color:#fff}
+body.menu-open{overflow:hidden}
+@media(max-width:680px){
+  .site-header{padding:0 5vw}
+  .site-header .brand img{width:154px}
+  .site-header .menu-toggle{min-height:48px;font-size:13px;gap:8px}
+  .mobile-nav{padding:22px 6vw}
+  .overlay-brand img{width:158px}
+  .overlay-menu-content{padding-top:35px}
+  .overlay-links{padding-left:12px}
+  .mobile-nav .overlay-links a{font-size:19px;line-height:1.35;padding:9px 0}
+  .anniversary-menu-links{margin-left:12px}
+  .menu-close{font-size:13px}
+  .close-x{transform:scale(.8)}
+}
+@media(prefers-reduced-motion:reduce){.mobile-nav{transition:none}}
