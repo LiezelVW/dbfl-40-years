@@ -22,14 +22,32 @@ window.addEventListener('scroll',()=>header.classList.toggle('is-scrolled',windo
 
 const menuToggle=document.getElementById('menuToggle');
 const mobileNav=document.getElementById('mobileNav');
-menuToggle.addEventListener('click',()=>{
-  const open=mobileNav.classList.toggle('is-open');
+const menuClose=document.getElementById('menuClose');
+let menuReturnFocus=null;
+function setMenuOpen(open){
+  if(open) menuReturnFocus=document.activeElement;
+  mobileNav.classList.toggle('is-open',open);
+  mobileNav.setAttribute('aria-hidden',String(!open));
+  mobileNav.inert=!open;
   menuToggle.setAttribute('aria-expanded',String(open));
+  menuToggle.setAttribute('aria-label',open?'Close menu':'Open menu');
+  document.body.classList.toggle('menu-open',open);
+  if(open){menuClose.focus();}
+  else if(menuReturnFocus instanceof HTMLElement){menuReturnFocus.focus();}
+}
+menuToggle.addEventListener('click',()=>setMenuOpen(true));
+menuClose.addEventListener('click',()=>setMenuOpen(false));
+mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+document.addEventListener('keydown',event=>{
+  if(!mobileNav.classList.contains('is-open')) return;
+  if(event.key==='Escape'){setMenuOpen(false);return;}
+  if(event.key==='Tab'){
+    const focusable=[...mobileNav.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')];
+    const first=focusable[0],last=focusable[focusable.length-1];
+    if(event.shiftKey && document.activeElement===first){event.preventDefault();last.focus();}
+    else if(!event.shiftKey && document.activeElement===last){event.preventDefault();first.focus();}
+  }
 });
-mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
-  mobileNav.classList.remove('is-open');
-  menuToggle.setAttribute('aria-expanded','false');
-}));
 
 const observer=new IntersectionObserver(entries=>{
   entries.forEach(entry=>{if(entry.isIntersecting) entry.target.classList.add('is-visible')});
