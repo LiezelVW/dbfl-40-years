@@ -452,3 +452,44 @@ body.video-open{overflow:hidden}
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
 }
+
+
+/* DBFL corporate footer: anniversary edition */
+.dbfl-footer{display:block;background:#252e34;color:#fff;padding:0 7vw;font-family:"Montserrat",Arial,sans-serif}
+.dbfl-footer *{box-sizing:border-box}
+.dbfl-footer-inner{width:min(1500px,100%);margin:0 auto}
+.dbfl-footer-intro{display:flex;align-items:end;justify-content:space-between;gap:40px;padding:76px 0 64px;border-bottom:1px solid rgba(255,255,255,.2)}
+.dbfl-footer-eyebrow{margin:0 0 16px!important;font-size:11px!important;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#f15a24!important}
+.dbfl-footer-intro h2{margin:0;font-size:clamp(30px,3.8vw,60px);line-height:1.08;letter-spacing:-.045em;font-weight:700}
+.dbfl-footer-contact{display:inline-flex;align-items:center;justify-content:space-between;gap:38px;flex-shrink:0;min-width:170px;padding:16px 18px;border:1px solid #f15a24;color:#fff;font-size:12px;font-weight:700;transition:background .2s}
+.dbfl-footer-contact span{font-size:20px;color:#f15a24}
+.dbfl-footer-contact:hover{background:#3a4248}
+.dbfl-footer-navigation{display:grid;grid-template-columns:1fr 2fr;gap:8vw;padding:58px 0 62px;border-bottom:1px solid rgba(255,255,255,.2)}
+.dbfl-footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+.dbfl-footer-brand a{display:inline-block}
+.dbfl-footer-logo{width:233px;max-width:100%;height:auto}
+.dbfl-footer-slogan{width:215px;max-width:100%;height:auto}
+.dbfl-footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.dbfl-footer-links>div{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.dbfl-footer-links h3{margin:0 0 7px;font-size:13px;font-weight:800;color:#fff}
+.dbfl-footer-links a{font-size:12px;line-height:1.6;color:#c3ccd1}
+.dbfl-footer a:hover,.dbfl-footer a:focus-visible{color:#ff936b}
+.dbfl-footer-offices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px;padding:54px 0 56px;border-bottom:1px solid rgba(255,255,255,.2)}
+.dbfl-footer-offices>div{display:flex;flex-direction:column;align-items:flex-start}
+.dbfl-footer-offices h3{margin:0 0 9px;color:#f15a24;font-size:14px;font-weight:700}
+.dbfl-footer-offices a{font-size:12px;line-height:1.7;color:#fff}
+.dbfl-footer-offices address{margin:23px 0 15px;color:#c3ccd1;font-size:12px;font-style:normal;line-height:1.85}
+.dbfl-footer-offices .dbfl-footer-directions{margin-top:auto;color:#aab8c0}
+.dbfl-footer-media{display:flex;align-items:center;justify-content:space-between;gap:50px;padding:35px 0;border-bottom:1px solid rgba(255,255,255,.2)}
+.dbfl-footer-socials{display:flex;align-items:center;gap:24px}
+.dbfl-footer-socials a{display:inline-flex;align-items:center;justify-content:center;width:34px;height:40px;color:#f15a24}
+.dbfl-footer-socials a:hover,.dbfl-footer-socials a:focus-visible{color:#fff}
+.dbfl-footer-socials svg{width:27px;height:27px;display:block;fill:currentColor}
+.dbfl-footer-nsai{height:auto;max-height:88px;width:auto;max-width:46%;object-fit:contain;object-position:right center}
+.dbfl-footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;padding:23px 0 28px;color:#aab8c0;font-size:10px;line-height:1.6}
+.dbfl-footer-bottom>div{display:flex;flex-wrap:wrap;gap:23px}
+.dbfl-footer-bottom a{color:inherit}
+.dbfl-footer a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}
+@media(max-width:900px){.dbfl-footer-navigation{grid-template-columns:1fr;gap:34px}.dbfl-footer-offices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.dbfl-footer{padding:0 6vw}.dbfl-footer-intro{align-items:flex-start;flex-direction:column;gap:26px;padding:54px 0 42px}.dbfl-footer-navigation{padding:42px 0}.dbfl-footer-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 15px}.dbfl-footer-offices{padding:37px 0;gap:36px 16px}.dbfl-footer-offices address{margin-top:13px}.dbfl-footer-media{flex-direction:column;align-items:flex-start;gap:26px}.dbfl-footer-nsai{max-width:100%;max-height:90px;object-position:left}.dbfl-footer-bottom{align-items:flex-start;flex-direction:column}}
+@media(max-width:390px){.dbfl-footer-offices{grid-template-columns:1fr}.dbfl-footer-links{grid-template-columns:1fr 1fr}.dbfl-footer-intro h2{font-size:29px}}
