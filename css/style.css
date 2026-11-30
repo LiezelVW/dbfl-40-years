@@ -507,3 +507,8 @@ body.video-open{overflow:hidden}
 .people-career-card:last-child{padding-right:var(--page-gutter)}
 @media(max-width:900px){.people-career-card{padding-inline:var(--page-gutter)}}
 @media(max-width:680px){:root{--page-gutter:6vw}}
+
+/* DBFL signature diagonal photographic frame. Keep full-bleed heroes and brand assets unframed. */
+:root{--dbfl-photo-corner:clamp(28px,6vw,120px)}
+.about-split img,.founder-photo img,.archive-reel img,.project-card img,.quote-panel img{border-radius:var(--dbfl-photo-corner) 0 var(--dbfl-photo-corner) 0}
+.archive-reel img,.project-card img{--dbfl-photo-corner:clamp(24px,3.5vw,64px)}
