@@ -5,26 +5,36 @@ let current = 0;
 let timer;
 
 function showSlide(index){
+  if (!slides.length || !Number.isFinite(index)) return;
   current = (index + slides.length) % slides.length;
   slides.forEach((slide,i)=>slide.classList.toggle('is-active',i===current));
   tabs.forEach((tab,i)=>tab.classList.toggle('is-active',i===current));
   dots.forEach((dot,i)=>dot.classList.toggle('is-active',i===current));
   resetTimer();
 }
-function resetTimer(){ clearInterval(timer); timer=setInterval(()=>showSlide(current+1),6500); }
-document.getElementById('prevSlide').addEventListener('click',()=>showSlide(current-1));
-document.getElementById('nextSlide').addEventListener('click',()=>showSlide(current+1));
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+function resetTimer(){
+  clearInterval(timer);
+  if (slides.length > 1 && !reducedMotion.matches && !document.hidden) {
+    timer = setInterval(()=>showSlide(current+1),6500);
+  }
+}
+reducedMotion.addEventListener('change', resetTimer);
+document.addEventListener('visibilitychange', resetTimer);
+document.getElementById('prevSlide')?.addEventListener('click',()=>showSlide(current-1));
+document.getElementById('nextSlide')?.addEventListener('click',()=>showSlide(current+1));
 [...tabs,...dots].forEach(btn=>btn.addEventListener('click',()=>showSlide(Number(btn.dataset.go))));
 resetTimer();
 
 const header=document.getElementById('siteHeader');
-window.addEventListener('scroll',()=>header.classList.toggle('is-scrolled',window.scrollY>40));
+window.addEventListener('scroll',()=>header?.classList.toggle('is-scrolled',window.scrollY>40));
 
 const menuToggle=document.getElementById('menuToggle');
 const mobileNav=document.getElementById('mobileNav');
 const menuClose=document.getElementById('menuClose');
 let menuReturnFocus=null;
 function setMenuOpen(open){
+  if (!mobileNav || !menuToggle || !menuClose) return;
   if(open) menuReturnFocus=document.activeElement;
   mobileNav.classList.toggle('is-open',open);
   mobileNav.setAttribute('aria-hidden',String(!open));
@@ -35,11 +45,11 @@ function setMenuOpen(open){
   if(open){menuClose.focus();}
   else if(menuReturnFocus instanceof HTMLElement){menuReturnFocus.focus();}
 }
-menuToggle.addEventListener('click',()=>setMenuOpen(true));
-menuClose.addEventListener('click',()=>setMenuOpen(false));
-mobileNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
+menuToggle?.addEventListener('click',()=>setMenuOpen(true));
+menuClose?.addEventListener('click',()=>setMenuOpen(false));
+mobileNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
 document.addEventListener('keydown',event=>{
-  if(!mobileNav.classList.contains('is-open')) return;
+  if(!mobileNav?.classList.contains('is-open')) return;
   if(event.key==='Escape'){setMenuOpen(false);return;}
   if(event.key==='Tab'){
     const focusable=[...mobileNav.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])')];
@@ -195,7 +205,7 @@ officeItems.forEach(item => {
 officePins.forEach(pin => pin.addEventListener('click', () => {
   setActiveOffice(pin.dataset.office);
   const matchingItem = officeItems.find(item => item.dataset.office === pin.dataset.office);
-  if (matchingItem) matchingItem.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if (matchingItem) matchingItem.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'});
 }));
 setActiveOffice('dublin');
 
@@ -234,6 +244,9 @@ if(peopleVideoLaunch&&peopleVideoDialog&&peopleVideoClose&&peopleVideoFrame){
   document.addEventListener('keydown',event=>{
     if(!peopleVideoDialog.classList.contains('is-open'))return;
     if(event.key==='Escape'){closePeopleVideo();}
-    if(event.key==='Tab'){event.preventDefault();peopleVideoClose.focus();}
+    if(event.key==='Tab' && event.shiftKey && document.activeElement===peopleVideoClose){
+      event.preventDefault();
+      peopleVideoFrame.querySelector('iframe')?.focus();
+    }
   });
 }
