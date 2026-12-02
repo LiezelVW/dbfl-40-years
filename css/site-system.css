@@ -58,3 +58,10 @@
 .timeline-section .timeline-year{color:#ff7a4a}
 .timeline-section .timeline-year:before{border-color:rgba(255,255,255,.55);background:#45555f}
 .timeline-section .timeline-year.is-active{color:#fff}
+
+
+/* Geographically corrected office markers */
+.office-map-wrap .pin-dublin{left:69.5%!important;top:52.5%!important}
+.office-map-wrap .pin-waterford{left:58.5%!important;top:76.5%!important}
+.office-map-wrap .pin-cork{left:42%!important;top:85%!important}
+.office-map-wrap .pin-galway{left:31.5%!important;top:53%!important}
