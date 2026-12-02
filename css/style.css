@@ -512,3 +512,58 @@ body.video-open{overflow:hidden}
 :root{--dbfl-photo-corner:clamp(28px,6vw,120px)}
 .about-split img,.founder-photo img,.archive-reel img,.project-card img,.quote-panel img{border-radius:var(--dbfl-photo-corner) 0 var(--dbfl-photo-corner) 0}
 .archive-reel img,.project-card img{--dbfl-photo-corner:clamp(24px,3.5vw,64px)}
+
+
+/* Main navigation: match the live DBFL Montserrat hierarchy and keep subcategories
+   directly beneath their parent instead of in a detached second column. */
+.mobile-nav .overlay-links{width:min(560px,100%);align-items:stretch}
+.mobile-nav .overlay-links>a,
+.mobile-nav .overlay-links .nav-parent-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  margin:0;
+  padding:9px 0 11px;
+  border:0;
+  border-bottom:1px solid transparent;
+  background:transparent;
+  color:#fff;
+  text-align:left;
+  font-family:"Montserrat",Arial,sans-serif;
+  font-size:24px;
+  font-weight:700;
+  line-height:1.6;
+  cursor:pointer;
+  transition:color .2s,border-color .2s;
+}
+.mobile-nav .overlay-links>a{width:fit-content}
+.mobile-nav .overlay-links>a:hover,
+.mobile-nav .overlay-links>a:focus-visible,
+.mobile-nav .overlay-links .nav-parent-toggle:hover,
+.mobile-nav .overlay-links .nav-parent-toggle:focus-visible{color:#ffab8b;border-color:#ffab8b}
+.nav-parent-toggle .nav-disclosure{font-size:24px;font-weight:400;line-height:1;transition:transform .22s ease}
+.nav-accordion.is-open .nav-disclosure{transform:rotate(45deg)}
+.nav-submenu{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.nav-submenu-inner{overflow:hidden;padding-left:20px}
+.nav-accordion.is-open .nav-submenu{grid-template-rows:1fr}
+.mobile-nav .overlay-links .nav-submenu a{
+  display:block;
+  width:fit-content;
+  padding:5px 0;
+  border:0;
+  color:#e4e9ec;
+  font-family:"Montserrat",Arial,sans-serif;
+  font-size:18px;
+  font-weight:400;
+  line-height:1.55;
+}
+.mobile-nav .overlay-links .nav-submenu a:first-child{padding-top:2px}
+.mobile-nav .overlay-links .nav-submenu a:last-child{padding-bottom:13px}
+.mobile-nav .overlay-links .nav-submenu a:hover,
+.mobile-nav .overlay-links .nav-submenu a:focus-visible{color:#ffab8b}
+@media(max-width:680px){
+  .mobile-nav .overlay-links>a,
+  .mobile-nav .overlay-links .nav-parent-toggle{font-size:19px;line-height:1.35}
+  .mobile-nav .overlay-links .nav-submenu a{font-size:16px}
+}
