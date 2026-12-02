@@ -1,1 +1,86 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects | DBFL</title><link rel="stylesheet" href="css/dbfl-site.css"></head><body><header class="dbfl-header"><a href="dbfl.html"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL"></a><nav class="dbfl-nav"><a href="page.html?slug=about-us">About Us</a><a href="page.html?slug=what-we-do">What We Do</a><a href="projects.html">Projects</a><a href="news.html">News</a><a class="editor-link" href="admin.html">Open Editor</a></nav></header><main><section class="page-hero"><p class="kicker">See our work</p><h1>Projects</h1></section><section class="content-section"><div class="filterbar"><button class="active">All disciplines</button><button>Structures</button><button>Civil</button><button>Transportation</button></div><div class="card-grid"><article class="image-card"><img src="assets/images/hero-rosslare.jpg" alt="Rosslare Europort"><div><span>Infrastructure</span><h3>Rosslare Europort</h3></div></article><article class="image-card"><img src="assets/images/project-criminal-courts.jpg" alt="Criminal Courts of Justice"><div><span>Structures</span><h3>Criminal Courts of Justice</h3></div></article><article class="image-card"><img src="assets/images/project-alto-vetro.jpg" alt="Alto Vetro"><div><span>Residential</span><h3>Alto Vetro</h3></div></article><article class="image-card"><img src="assets/images/project-national-concert-hall.jpg" alt="National Concert Hall"><div><span>Culture</span><h3>National Concert Hall</h3></div></article><article class="image-card"><img src="assets/images/hero-steven.jpg" alt="Civil engineering project"><div><span>Civil</span><h3>Sustainable Infrastructure</h3></div></article><article class="image-card"><img src="assets/images/office-ormond-house.jpg" alt="Ormond House"><div><span>People &amp; Practice</span><h3>Ormond House</h3></div></article></div></section></main><footer class="dbfl-footer"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL"></footer></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Explore DBFL projects across buildings, infrastructure and transportation.">
+  <title>Projects | DBFL Consulting Engineers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/projects.css">
+</head>
+<body>
+  <header class="project-header">
+    <a href="index.html" aria-label="DBFL 40 Years home"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL Consulting Engineers — 40 Years"></a>
+    <nav class="project-nav" aria-label="Primary">
+      <a href="about.html">About Us</a><a href="projects.html" aria-current="page">Projects</a><a href="news.html">News &amp; Insights</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a>
+    </nav>
+    <a class="project-menu-link" href="index.html">MENU</a>
+  </header>
+
+  <main>
+    <section class="projects-hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Selected work</p>
+        <h1>Engineering that <span>moves forward.</span></h1>
+        <p class="hero-lede">From complex buildings to nationally important infrastructure, our work is shaped by technical rigour, collaboration and a responsibility to create lasting value.</p>
+      </div>
+    </section>
+
+    <section class="projects-intro">
+      <h2>Built around the challenge, not a formula.</h2>
+      <p>Every project begins with a different set of constraints. Our civil, structural and transportation teams work together to uncover the clearest route from ambition to delivery. Explore a first selection of projects below.</p>
+    </section>
+
+    <section class="projects-explorer" aria-labelledby="exploreProjects">
+      <aside class="filter-panel">
+        <h2 id="exploreProjects">Explore projects</h2>
+        <p>Filter by engineering discipline or search by project, sector, location or director.</p>
+        <label class="filter-label" for="projectSearch">Search</label>
+        <input class="project-search" id="projectSearch" type="search" placeholder="Project, sector or director">
+        <span class="filter-label">Discipline</span>
+        <div class="filter-buttons" aria-label="Filter projects">
+          <button class="filter-button is-active" data-filter="all" aria-pressed="true">All disciplines</button>
+          <button class="filter-button" data-filter="structures" aria-pressed="false">Structures</button>
+          <button class="filter-button" data-filter="civil" aria-pressed="false">Civil</button>
+          <button class="filter-button" data-filter="transportation" aria-pressed="false">Transportation</button>
+        </div>
+        <span class="result-count" id="resultCount" aria-live="polite"></span>
+      </aside>
+
+      <div class="project-mosaic" id="projectGrid">
+        <button class="project-card" data-id="rosslare" type="button"><img src="assets/images/hero-rosslare.jpg" alt="Rosslare Europort"><span class="card-number">01</span><div class="card-content"><div class="card-tags"><span>Infrastructure</span><span>Civil</span><span>Structures</span></div><h3>Rosslare Europort</h3><div class="card-meta"><span>Rosslare, Wexford</span><b>Bill Bates · Director</b></div></div></button>
+        <button class="project-card" data-id="criminal-courts" type="button"><img src="assets/images/project-criminal-courts.jpg" alt="Criminal Courts of Justice"><span class="card-number">02</span><div class="card-content"><div class="card-tags"><span>Public Buildings</span><span>Structures</span></div><h3>Criminal Courts of Justice</h3><div class="card-meta"><span>Dublin</span><b>Colm Doyle · Director</b></div></div></button>
+        <button class="project-card" data-id="alto-vetro" type="button"><img src="assets/images/project-alto-vetro.jpg" alt="Alto Vetro tower"><span class="card-number">03</span><div class="card-content"><div class="card-tags"><span>Residential</span><span>Structures</span></div><h3>Alto Vetro</h3><div class="card-meta"><span>Grand Canal Dock</span><b>Fergal English · Director</b></div></div></button>
+        <button class="project-card" data-id="concert-hall" type="button"><img src="assets/images/project-national-concert-hall.jpg" alt="National Concert Hall"><span class="card-number">04</span><div class="card-content"><div class="card-tags"><span>Culture</span><span>Conservation</span></div><h3>National Concert Hall</h3><div class="card-meta"><span>Earlsfort Terrace</span><b>Colm Doyle · Director</b></div></div></button>
+        <button class="project-card" data-id="velodrome" type="button"><img src="assets/images/DBFL_SCREENSHOT34.jpg" alt="Engineering work on site"><span class="card-number">05</span><div class="card-content"><div class="card-tags"><span>Sport &amp; Leisure</span><span>On Site</span></div><h3>National Velodrome &amp; Badminton Centre</h3><div class="card-meta"><span>National Sports Campus</span><b>Watch progress video</b></div></div></button>
+        <p class="empty-state" id="emptyState" hidden>No projects match this search. Try another discipline or search term.</p>
+      </div>
+    </section>
+
+    <section class="projects-proof">
+      <div><p class="eyebrow">A multidisciplinary practice</p><h2>One team across every stage.</h2></div>
+      <div class="proof-grid"><div><strong>3</strong><span>Core engineering disciplines</span></div><div><strong>4</strong><span>Connected offices across Ireland</span></div><div><strong>40</strong><span>Years of engineering experience</span></div></div>
+    </section>
+  </main>
+
+  <aside class="project-sheet" id="projectSheet" aria-hidden="true">
+    <div class="sheet-backdrop"></div>
+    <article class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="Close project">×</button>
+      <img class="sheet-image" id="sheetImage" alt="">
+      <div class="sheet-content">
+        <p class="sheet-kicker" id="sheetSector"></p><h2 id="sheetTitle"></h2>
+        <dl class="sheet-facts"><div><dt>Location</dt><dd id="sheetLocation"></dd></div><div><dt>Status</dt><dd id="sheetStatus"></dd></div><div><dt>Value</dt><dd id="sheetValue"></dd></div><div><dt>DBFL’s role</dt><dd id="sheetRole"></dd></div></dl>
+        <p class="sheet-summary" id="sheetSummary"></p>
+        <div class="sheet-director"><div><small>Project Director</small><strong id="sheetDirector"></strong><span id="sheetDirectorRole"></span></div><a id="sheetDirectorLink" href="#">Contact director</a></div>
+        <div class="sheet-video" id="sheetVideo" hidden><h3>Construction progress</h3><div class="video-frame"><iframe title="National Velodrome construction progress" loading="lazy" allowfullscreen></iframe></div><p class="video-credit">Drone footage courtesy of Walls Construction, embedded from LinkedIn.</p></div>
+      </div>
+    </article>
+  </aside>
+
+  <footer class="site-footer"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL 40 Years"><p>Engineering Sustainable Futures</p><a href="contact.html">Start a conversation</a></footer>
+  <script src="js/projects.js"></script>
+</body>
+</html>
