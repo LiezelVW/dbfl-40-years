@@ -66,3 +66,10 @@
 .project-search::placeholder{color:#7a8388;opacity:1}.project-search:focus{border-color:var(--orange);box-shadow:0 0 0 2px rgba(241,90,36,.12)}
 .filter-buttons{width:100%;align-items:stretch}.filter-button{position:relative;display:block;width:100%;padding:10px 0;border:0;text-align:left}.filter-button:before{position:absolute;left:-15px;top:50%;width:3px!important;height:0;margin:0!important;transform:translateY(-50%);transition:height .2s}.filter-button.is-active:before{height:24px}.filter-button.is-active{color:var(--orange)}
 @media(max-width:980px){.filter-buttons{align-items:stretch}.filter-button{width:auto;padding:10px 13px;text-align:left}.filter-button:before{display:none}.filter-button.is-active{border-color:var(--orange)}}
+
+/* Project director profile */
+.sheet-director-image{flex:0 0 88px;width:88px;height:104px;object-fit:cover;object-position:center top;background:#dfe3e4}
+.sheet-director-image[hidden]{display:none}
+.sheet-director-details{min-width:0;margin-right:auto}
+.sheet-director-details strong{display:block}
+@media(max-width:650px){.sheet-director{display:grid;grid-template-columns:78px 1fr;gap:18px}.sheet-director-image{width:78px;height:92px}.sheet-director-details{margin:0}.sheet-director a{grid-column:1/-1}}
