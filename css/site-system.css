@@ -72,3 +72,8 @@
 .founder-story h2{margin-bottom:28px!important;line-height:1.04}
 .founder-story .body-copy{margin-top:0!important}
 @media(max-width:680px){.founder-story h2{font-size:clamp(38px,12vw,54px);line-height:1.02;margin-bottom:24px!important}}
+
+
+/* Supplied DBFL 40 anniversary artwork in the global menu */
+.global-menu-art:before{content:"";inset:10% 3% 7% 6%;right:auto;bottom:auto;width:91%;height:83%;background:url("../assets/images/dbfl-40-celebrating.webp") center/contain no-repeat;opacity:.18}
+.global-menu-art:after{content:none;display:none}
