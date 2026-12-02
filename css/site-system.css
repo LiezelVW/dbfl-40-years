@@ -25,3 +25,10 @@
 .projects-hero .hero-copy:after,.about-hero>div:after,.careers-hero>div:after,.contact-hero>div:after,.values-hero .vh-copy:after,.site-hero>div:after,.hero .hero-copy:after{content:"";display:block;width:78px;height:12px;margin-top:30px;border-left:38px solid var(--dbfl-orange);border-right:12px solid rgba(255,255,255,.8);transform:skewX(-28deg);transform-origin:left center}
 
 @media(max-width:760px){.global-site-header{height:74px;padding:0 5vw}.global-site-header .brand img,.global-menu-logo{width:165px}.global-menu{grid-template-columns:1fr}.global-menu-art{display:none}.global-menu-panel{padding:26px 6vw}.global-menu-search{margin-top:42px}.global-menu-links a{font-size:24px}}
+
+
+/* Orange display accents across internal sections */
+.history-stat strong,.story-year,.section-number,.timeline-year,.stat-number{color:var(--dbfl-orange)!important}
+.history-intro-copy h2,.projects-intro h2,.about-block h2,.career-section>h2,.contact-body h2,.content-section .section-head h2,.page-hero h1{color:var(--dbfl-orange)}
+.history-stat{position:relative}.history-stat:after{content:"";position:absolute;left:0;bottom:-18px;width:92px;height:5px;background:var(--dbfl-orange)}
+.eyebrow.dark{display:flex;align-items:center;gap:12px;color:#172027}.eyebrow.dark:before{content:"";width:38px;height:2px;background:var(--dbfl-orange)}.eyebrow.dark:after{content:"";flex:1;max-width:140px;height:1px;background:#cbd1d4}
