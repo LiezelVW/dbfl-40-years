@@ -47,6 +47,64 @@ function setMenuOpen(open){
 }
 menuToggle?.addEventListener('click',()=>setMenuOpen(true));
 menuClose?.addEventListener('click',()=>setMenuOpen(false));
+const menuSubcategories={
+  'About Us':[
+    ['About DBFL','about.html'],
+    ['Our Team','about.html#team'],
+    ['Values & Social Responsibility','values.html']
+  ],
+  'Projects':[
+    ['All Projects','projects.html'],
+    ['Awards','https://www.dbfl.ie/projects/awards/'],
+    ['Case Studies','https://www.dbfl.ie/projects/?project-category=&project-sector=case-studies']
+  ],
+  'Careers':[
+    ['Careers at DBFL','careers.html'],
+    ['Graduate Development Programme','https://www.dbfl.ie/graduate-development-programme/'],
+    ['Early Career Programme','https://www.dbfl.ie/early-career-programme/']
+  ],
+  'Sustainability':[
+    ['Sustainability at DBFL','https://www.dbfl.ie/sustainability/'],
+    ['Environmental, Social & Governance Report','https://www.dbfl.ie/sustainability-2/']
+  ]
+};
+
+document.querySelectorAll('.overlay-links > a').forEach(anchor=>{
+  const items=menuSubcategories[anchor.textContent.trim()];
+  if(!items)return;
+  const group=document.createElement('div');
+  group.className='nav-accordion';
+  const button=document.createElement('button');
+  button.className='nav-parent-toggle';
+  button.type='button';
+  button.setAttribute('aria-expanded','false');
+  button.innerHTML=`<span>${anchor.textContent.trim()}</span><span class="nav-disclosure" aria-hidden="true">+</span>`;
+  const submenu=document.createElement('div');
+  submenu.className='nav-submenu';
+  const inner=document.createElement('div');
+  inner.className='nav-submenu-inner';
+  items.forEach(([label,href])=>{
+    const link=document.createElement('a');
+    link.href=href;
+    link.textContent=label;
+    inner.appendChild(link);
+  });
+  submenu.appendChild(inner);
+  group.append(button,submenu);
+  anchor.replaceWith(group);
+  button.addEventListener('click',()=>{
+    const willOpen=!group.classList.contains('is-open');
+    document.querySelectorAll('.nav-accordion.is-open').forEach(openGroup=>{
+      if(openGroup!==group){
+        openGroup.classList.remove('is-open');
+        openGroup.querySelector('.nav-parent-toggle')?.setAttribute('aria-expanded','false');
+      }
+    });
+    group.classList.toggle('is-open',willOpen);
+    button.setAttribute('aria-expanded',String(willOpen));
+  });
+});
+
 mobileNav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenuOpen(false)));
 document.addEventListener('keydown',event=>{
   if(!mobileNav?.classList.contains('is-open')) return;
