@@ -99,3 +99,20 @@
 .linkedin-feed-note{position:relative;z-index:1;margin:24px 0 0;color:#aab5bb;font-size:11px}
 @media(max-width:1050px){.linkedin-live-feed{grid-template-columns:repeat(2,minmax(0,1fr))}.linkedin-embed-card:last-child{grid-column:1/-1}.linkedin-embed-card:last-child iframe{height:600px}}
 @media(max-width:700px){.linkedin-section{padding:80px 6vw}.linkedin-heading{grid-template-columns:1fr;align-items:start}.linkedin-cta-block{align-items:flex-start}.linkedin-live-feed{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px}.linkedin-embed-card,.linkedin-embed-card:last-child{flex:0 0 88vw;grid-column:auto;scroll-snap-align:start}.linkedin-embed-card iframe,.linkedin-embed-card:last-child iframe{height:520px}}
+
+/* Related News and Insights inside project panels */
+.sheet-updates{margin-top:42px;padding-top:34px;border-top:1px solid #cbd1d4}
+.sheet-updates[hidden]{display:none}
+.sheet-updates-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:20px}
+.sheet-updates-heading small{display:block;margin-bottom:8px;color:#f15a24;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.sheet-updates-heading h3{margin:0;color:#172027;font-size:25px;line-height:1.15;letter-spacing:-.03em}
+.sheet-updates-heading>a{flex:none;padding-bottom:3px;border-bottom:1px solid #f15a24;color:#172027;font-size:13px;font-weight:700}
+.sheet-updates-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.sheet-update{position:relative;display:flex;min-height:180px;flex-direction:column;padding:22px;background:#253139;color:#fff;transition:transform .2s,background .2s}
+.sheet-update:hover,.sheet-update:focus-visible{background:#37464f;transform:translateY(-2px)}
+.sheet-update:focus-visible{outline:3px solid #f15a24;outline-offset:3px}
+.sheet-update-meta{color:#ff936b;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sheet-update h4{margin:18px 0 24px;font-size:17px;line-height:1.4;letter-spacing:-.02em}
+.sheet-update-link{margin-top:auto;color:#fff;font-size:13px;font-weight:700}
+.sheet-update-link:after{content:"";display:block;width:34px;height:2px;margin-top:8px;background:#f15a24}
+@media(max-width:650px){.sheet-updates-heading{align-items:flex-start;flex-direction:column}.sheet-updates-list{grid-template-columns:1fr}.sheet-update{min-height:155px}}
