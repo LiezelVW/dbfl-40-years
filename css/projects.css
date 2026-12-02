@@ -150,3 +150,12 @@
 .award-link{margin-top:auto;padding-top:24px;font-size:13px;font-weight:700}
 .award-link:after{content:"";display:block;width:36px;height:2px;margin-top:8px;background:#f15a24}.award-card-orange .award-link:after{background:#fff}
 @media(max-width:700px){.linkedin-section{padding-top:70px!important}.awards-topline{align-items:flex-start;flex-direction:column}.awards-controls{width:100%}.awards-controls button{flex:1}.award-card{min-height:310px}}
+
+/* Soft award photography */
+.award-card{isolation:isolate;overflow:hidden}
+.award-card::before{content:"";position:absolute;z-index:-2;inset:0;background-image:var(--award-image);background-position:center;background-size:cover;filter:grayscale(18%);transform:scale(1.03);transition:transform .5s ease}
+.award-card::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(145deg,rgba(37,49,57,.76),rgba(37,49,57,.96) 76%)}
+.award-card-orange::after{background:linear-gradient(145deg,rgba(241,90,36,.78),rgba(217,72,23,.97) 78%)}
+.award-card-light::after{background:linear-gradient(145deg,rgba(238,241,243,.84),rgba(255,255,255,.97) 78%)}
+.award-card:hover::before,.award-card:focus-visible::before{transform:scale(1.08)}
+.award-card>*{position:relative;z-index:1}
