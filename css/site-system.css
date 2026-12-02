@@ -77,3 +77,19 @@
 /* Supplied DBFL 40 anniversary artwork in the global menu */
 .global-menu-art:before{content:"";inset:10% 3% 7% 6%;right:auto;bottom:auto;width:91%;height:83%;background:url("../assets/images/dbfl-40-celebrating.webp") center/contain no-repeat;opacity:.18}
 .global-menu-art:after{content:none;display:none}
+
+
+/* Keep every page menu aligned with the approved homepage menu */
+.global-menu{display:block;background:#45555f}
+.global-menu-panel{position:relative;z-index:2;width:100%;min-height:100vh;padding:18px 4.4vw 24px;background:transparent}
+.global-menu-top{align-items:flex-start}.global-menu-logo{width:183px;max-height:60px}
+.global-menu-close{gap:14px;padding:0;font-size:16px}.global-menu-close b{position:relative;width:38px;height:38px;font-size:0}.global-menu-close b:before,.global-menu-close b:after{content:"";position:absolute;top:18px;left:-3px;width:45px;height:2px;background:#fff;transform:rotate(45deg)}.global-menu-close b:after{transform:rotate(-45deg)}
+.global-menu-content{width:min(720px,100%);padding:48px 0 20px}
+.global-menu-search{display:flex;align-items:center;gap:11px;width:min(410px,100%);height:50px;margin:0;padding:0 14px;border:0;border-radius:28px;background:#fff;color:#c5c8ca}
+.global-menu-search span{font-size:27px;line-height:1;transform:rotate(-20deg)}.global-menu-search input{width:100%;border:0;outline:0;background:transparent;color:#45555f;font:700 15px "Montserrat",Arial,sans-serif}.global-menu-search input::placeholder{color:#717e87;opacity:1}
+.global-menu-links{gap:0;margin:20px 0 0;padding-left:44px}.global-menu-links a{padding:9px 0 11px;color:#fff;font-size:clamp(18px,1.7vw,25px);font-weight:750;line-height:1.6}.global-menu-links a:after{height:1px;background:#ffab8b}
+.global-anniversary-links{width:min(720px,100%);margin:28px 0 10px;padding:20px 28px 22px;border:1px solid rgba(255,255,255,.22);border-left:3px solid var(--dbfl-orange);background:rgba(12,27,36,.16)}.global-anniversary-links p{margin:0 0 14px;color:#ffab8b;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.global-anniversary-links div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}.global-anniversary-links a{padding:10px 0;border-top:1px solid rgba(255,255,255,.24);color:#f1f4f5;font-size:13px;font-weight:600}
+.global-menu-art{position:absolute;z-index:1;inset:0 0 0 auto;display:block;width:52%;background:transparent;pointer-events:none}.global-menu-art:before{inset:14% 3% 8% 2%;width:95%;height:78%;opacity:.16}
+/* The same supplied anniversary artwork is used on the approved homepage menu. */
+.mobile-nav:before{content:"";position:absolute;z-index:0;inset:12% 2% 8% auto;width:52%;background:url("../assets/images/dbfl-40-celebrating.webp") center/contain no-repeat;opacity:.16;pointer-events:none}.mobile-nav>*{position:relative;z-index:1}
+@media(max-width:760px){.global-menu-panel{padding:22px 6vw}.global-menu-content{padding-top:35px}.global-menu-links{padding-left:12px}.global-menu-links a{font-size:19px;line-height:1.35}.global-anniversary-links{margin-top:24px;padding:18px}.global-anniversary-links div{grid-template-columns:1fr}.global-menu-art,.mobile-nav:before{display:none}}
