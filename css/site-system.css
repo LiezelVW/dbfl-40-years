@@ -32,3 +32,12 @@
 .history-intro-copy h2,.projects-intro h2,.about-block h2,.career-section>h2,.contact-body h2,.content-section .section-head h2,.page-hero h1{color:var(--dbfl-orange)}
 .history-stat{position:relative}.history-stat:after{content:"";position:absolute;left:0;bottom:-18px;width:92px;height:5px;background:var(--dbfl-orange)}
 .eyebrow.dark{display:flex;align-items:center;gap:12px;color:#172027}.eyebrow.dark:before{content:"";width:38px;height:2px;background:var(--dbfl-orange)}.eyebrow.dark:after{content:"";flex:1;max-width:140px;height:1px;background:#cbd1d4}
+
+
+/* Founders photograph: larger rectangular editorial treatment */
+.founder-story{display:block!important}
+.founder-story .founder-photo{display:block;width:100%;max-width:none;margin:42px 0 0!important;background:#253139}
+.founder-story .founder-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 28%;border-radius:0!important}
+.founder-story .founder-photo figcaption{padding:18px 22px;font-size:12px;line-height:1.55;letter-spacing:.1em}
+@media(min-width:1200px){.story{grid-template-columns:.68fr 1.32fr;gap:6vw}.founder-story .founder-photo{width:100%}}
+@media(max-width:1050px){.founder-story .founder-photo{margin-top:30px!important}.founder-story .founder-photo img{aspect-ratio:4/3}}
