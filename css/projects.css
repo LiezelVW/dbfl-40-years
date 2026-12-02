@@ -126,3 +126,27 @@
 .project-card.layout-full{grid-column:span 12;min-height:540px}
 @media(max-width:980px){.project-card.layout-wide,.project-card.layout-narrow,.project-card.layout-half{grid-column:span 6;min-height:480px}.project-card.layout-full{grid-column:span 12;min-height:500px}}
 @media(max-width:650px){.project-card.layout-wide,.project-card.layout-narrow,.project-card.layout-half,.project-card.layout-full{display:block;width:100%;min-height:430px;margin-bottom:18px}}
+
+/* Awards carousel and corrected LinkedIn contrast */
+.linkedin-section{padding-top:88px!important;background:#253139!important;color:#fff!important}
+.linkedin-heading-copy h2{color:#fff!important}
+.linkedin-heading-copy>p:not(.eyebrow){color:#c5ced3!important}
+.awards-showcase{position:relative;z-index:2;margin:0 0 74px}
+.awards-topline{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:24px}
+.awards-kicker{margin:0 0 8px;color:#ff936b;font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.awards-topline h3{margin:0;font-size:clamp(28px,3vw,46px);line-height:1;letter-spacing:-.04em}
+.awards-controls{display:flex;gap:8px}
+.awards-controls button{min-width:92px;padding:11px 14px;border:1px solid rgba(255,255,255,.38);background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.awards-controls button:hover,.awards-controls button:focus-visible{border-color:#f15a24;background:#f15a24;outline:none}
+.awards-track{display:flex;gap:16px;overflow-x:auto;padding:2px 2px 18px;scroll-snap-type:x mandatory;scrollbar-color:#f15a24 rgba(255,255,255,.14);scrollbar-width:thin}
+.award-card{position:relative;display:flex;flex:0 0 min(360px,78vw);min-height:330px;flex-direction:column;padding:28px;background:#37464f;color:#fff;scroll-snap-align:start;border-top:5px solid #f15a24;transition:transform .2s,background .2s}
+.award-card:hover,.award-card:focus-visible{background:#40515b;transform:translateY(-3px);outline:2px solid #ff936b;outline-offset:2px}
+.award-card-orange{background:#f15a24;border-top-color:#fff}.award-card-orange:hover,.award-card-orange:focus-visible{background:#d94817}
+.award-card-light{background:#eef1f3;color:#172027;border-top-color:#f15a24}.award-card-light:hover,.award-card-light:focus-visible{background:#fff}
+.award-year{align-self:flex-end;color:#ff936b;font-size:28px;font-weight:800}.award-card-orange .award-year{color:#fff}.award-card-light .award-year{color:#f15a24}
+.award-card>strong{margin-top:20px;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.award-card h4{margin:16px 0 14px;font-size:23px;line-height:1.15;letter-spacing:-.035em}
+.award-card p{margin:0;color:#d4dade;font-size:14px;line-height:1.65}.award-card-orange p{color:#fff}.award-card-light p{color:#5d6870}
+.award-link{margin-top:auto;padding-top:24px;font-size:13px;font-weight:700}
+.award-link:after{content:"";display:block;width:36px;height:2px;margin-top:8px;background:#f15a24}.award-card-orange .award-link:after{background:#fff}
+@media(max-width:700px){.linkedin-section{padding-top:70px!important}.awards-topline{align-items:flex-start;flex-direction:column}.awards-controls{width:100%}.awards-controls button{flex:1}.award-card{min-height:310px}}
