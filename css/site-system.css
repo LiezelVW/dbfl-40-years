@@ -65,3 +65,10 @@
 .office-map-wrap .pin-waterford{left:58.5%!important;top:76.5%!important}
 .office-map-wrap .pin-cork{left:42%!important;top:85%!important}
 .office-map-wrap .pin-galway{left:31.5%!important;top:53%!important}
+
+
+/* Clean rectangular imagery and corrected story spacing */
+.about-split img,.founder-photo img,.archive-reel img,.project-card img,.quote-panel img{border-radius:0!important}
+.founder-story h2{margin-bottom:28px!important;line-height:1.04}
+.founder-story .body-copy{margin-top:0!important}
+@media(max-width:680px){.founder-story h2{font-size:clamp(38px,12vw,54px);line-height:1.02;margin-bottom:24px!important}}
