@@ -116,3 +116,13 @@
 .sheet-update-link{margin-top:auto;color:#fff;font-size:13px;font-weight:700}
 .sheet-update-link:after{content:"";display:block;width:34px;height:2px;margin-top:8px;background:#f15a24}
 @media(max-width:650px){.sheet-updates-heading{align-items:flex-start;flex-direction:column}.sheet-updates-list{grid-template-columns:1fr}.sheet-update{min-height:155px}}
+
+/* Dense editorial project grid */
+.project-mosaic{grid-auto-flow:dense}
+.project-card:nth-child(n){grid-column:auto;min-height:460px}
+.project-card.layout-wide{grid-column:span 8;min-height:610px}
+.project-card.layout-narrow{grid-column:span 4;min-height:610px}
+.project-card.layout-half{grid-column:span 6;min-height:470px}
+.project-card.layout-full{grid-column:span 12;min-height:540px}
+@media(max-width:980px){.project-card.layout-wide,.project-card.layout-narrow,.project-card.layout-half{grid-column:span 6;min-height:480px}.project-card.layout-full{grid-column:span 12;min-height:500px}}
+@media(max-width:650px){.project-card.layout-wide,.project-card.layout-narrow,.project-card.layout-half,.project-card.layout-full{display:block;width:100%;min-height:430px;margin-bottom:18px}}
