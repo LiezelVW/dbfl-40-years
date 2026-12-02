@@ -73,3 +73,9 @@
 .sheet-director-details{min-width:0;margin-right:auto}
 .sheet-director-details strong{display:block}
 @media(max-width:650px){.sheet-director{display:grid;grid-template-columns:78px 1fr;gap:18px}.sheet-director-image{width:78px;height:92px}.sheet-director-details{margin:0}.sheet-director a{grid-column:1/-1}}
+
+/* Persistent project panel close control */
+.sheet-close{position:fixed;top:20px;right:20px;display:flex;align-items:center;justify-content:center;gap:10px;width:auto;min-width:108px;height:46px;padding:0 16px;border-radius:0;background:var(--orange);box-shadow:0 6px 20px rgba(0,0,0,.2);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sheet-close b{font-size:26px;font-weight:400;line-height:1}
+.sheet-close:hover,.sheet-close:focus-visible{background:#d94817;outline:2px solid #fff;outline-offset:2px}
+@media(max-width:650px){.sheet-close{top:12px;right:12px;min-width:96px;height:42px;padding:0 13px}}
