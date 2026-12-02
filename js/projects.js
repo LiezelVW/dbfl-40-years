@@ -108,3 +108,15 @@ grid.querySelectorAll(".project-card").forEach(card=>card.addEventListener("clic
 closeButton.addEventListener("click",closeProject);sheet.querySelector(".sheet-backdrop").addEventListener("click",closeProject);
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&sheet.classList.contains("is-open"))closeProject();if(event.key==="Tab"&&sheet.classList.contains("is-open")){const focusable=[closeButton,...panel.querySelectorAll("a[href],button:not([disabled])")];const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
 render();
+
+const awardsTrack=document.getElementById("awardsTrack");
+const awardsPrevious=document.getElementById("awardsPrevious");
+const awardsNext=document.getElementById("awardsNext");
+function moveAwards(direction){
+ const card=awardsTrack?.querySelector(".award-card");
+ if(!awardsTrack||!card)return;
+ const gap=16,distance=card.getBoundingClientRect().width+gap;
+ awardsTrack.scrollBy({left:direction*distance,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+awardsPrevious?.addEventListener("click",()=>moveAwards(-1));
+awardsNext?.addEventListener("click",()=>moveAwards(1));
