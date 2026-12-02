@@ -265,6 +265,7 @@ officePins.forEach(pin => pin.addEventListener('click', () => {
   const matchingItem = officeItems.find(item => item.dataset.office === pin.dataset.office);
   if (matchingItem) matchingItem.scrollIntoView({block:'nearest',behavior:reducedMotion.matches?'auto':'smooth'});
 }));
+document.querySelectorAll('.office-map-pin .pin-label a').forEach(link=>link.addEventListener('click',event=>event.stopPropagation()));
 setActiveOffice('dublin');
 
 // Life at DBFL: load the existing DBFL Vimeo film only when requested.
