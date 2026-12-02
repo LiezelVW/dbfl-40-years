@@ -1,0 +1,27 @@
+:root{--dbfl-orange:#f15a24;--dbfl-slate:#253139;--dbfl-white:#fff}
+
+/* Shared DBFL anniversary header */
+.global-site-header{position:absolute;z-index:90;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 6vw;background:linear-gradient(180deg,rgba(18,26,32,.38),transparent);color:#fff}
+.global-site-header .brand{display:block}.global-site-header .brand img{display:block;width:205px;height:auto}
+.global-menu-toggle{display:inline-flex;align-items:center;gap:14px;padding:12px 0;border:0;background:transparent;color:#fff;font-family:"Montserrat",Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.13em;cursor:pointer}
+.global-menu-toggle svg{width:36px;height:28px;transition:transform .25s}.global-menu-toggle:hover svg,.global-menu-toggle:focus-visible svg{transform:translateX(-4px)}.global-menu-toggle:focus-visible{outline:2px solid var(--dbfl-orange);outline-offset:7px}
+
+/* Shared full-screen menu for pages outside the main anniversary shell */
+.global-menu{position:fixed;z-index:1000;inset:0;display:grid;grid-template-columns:minmax(320px,.9fr) 1.1fr;background:#37464f;color:#fff;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.global-menu.is-open{visibility:visible;opacity:1}.global-menu-panel{display:flex;min-height:100vh;flex-direction:column;padding:38px 6vw;background:#2d3b44}.global-menu-top{display:flex;align-items:center;justify-content:space-between}.global-menu-logo{width:205px}.global-menu-close{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#fff;font:800 12px "Montserrat",Arial,sans-serif;letter-spacing:.12em;cursor:pointer}.global-menu-close b{font-size:35px;font-weight:300;line-height:1}.global-menu-search{margin:50px 0 34px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.28);color:#cbd3d7;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.global-menu-links{display:flex;flex-direction:column;align-items:flex-start;gap:18px}.global-menu-links a{position:relative;padding:5px 0;color:#fff;font-size:clamp(23px,2.4vw,36px);font-weight:700;letter-spacing:-.03em}.global-menu-links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--dbfl-orange);transition:right .25s}.global-menu-links a:hover:after,.global-menu-links a:focus-visible:after{right:0}.global-menu-art{position:relative;overflow:hidden;background:linear-gradient(145deg,#253139,#53646e)}.global-menu-art:before{content:"40";position:absolute;right:-.06em;bottom:-.2em;color:rgba(255,255,255,.055);font-size:min(42vw,650px);font-weight:800;letter-spacing:-.13em}.global-menu-art:after{content:"Engineering Sustainable Futures";position:absolute;right:6vw;bottom:54px;color:#ff936b;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* Orange/white display hierarchy */
+.hero-orange,.hero-copy h1 span,.site-hero h1 span,.hero-copy h1 .accent,.about-hero h1 span,.careers-hero h1 span,.contact-hero h1 span,.values-hero h1 em,.intro h1 span{color:var(--dbfl-orange)!important;font-style:normal}
+.hero h1,.site-hero h1,.projects-hero h1,.about-hero h1,.careers-hero h1,.contact-hero h1,.values-hero h1,.intro h1,.page-hero h1{letter-spacing:-.06em}
+
+/* Ruled mini-heading / eyebrow */
+.slide-content>.eyebrow,.hero-copy>.eyebrow,.about-hero .about-kicker,.careers-hero .careers-kicker,.contact-hero .eyebrow,.values-hero .about-kicker,.site-hero .kicker,.page-hero .kicker,.intro>.eyebrow,.hero-copy>p:first-child{display:flex;align-items:center;gap:13px;width:min(100%,520px);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.slide-content>.eyebrow:before,.hero-copy>.eyebrow:before,.about-hero .about-kicker:before,.careers-hero .careers-kicker:before,.contact-hero .eyebrow:before,.values-hero .about-kicker:before,.site-hero .kicker:before,.page-hero .kicker:before,.intro>.eyebrow:before,.hero-copy>p:first-child:before{content:"";flex:0 0 42px;height:2px;background:var(--dbfl-orange)}
+.slide-content>.eyebrow:after,.hero-copy>.eyebrow:after,.about-hero .about-kicker:after,.careers-hero .careers-kicker:after,.contact-hero .eyebrow:after,.values-hero .about-kicker:after,.site-hero .kicker:after,.page-hero .kicker:after,.intro>.eyebrow:after,.hero-copy>p:first-child:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.38)}
+.projects-hero .eyebrow:after{background:rgba(255,255,255,.38)}
+.about-hero .about-kicker,.careers-hero .careers-kicker,.contact-hero .eyebrow,.values-hero .about-kicker{color:#fff}
+
+/* Small geometric signature beneath hero copy */
+.projects-hero .hero-copy:after,.about-hero>div:after,.careers-hero>div:after,.contact-hero>div:after,.values-hero .vh-copy:after,.site-hero>div:after,.hero .hero-copy:after{content:"";display:block;width:78px;height:12px;margin-top:30px;border-left:38px solid var(--dbfl-orange);border-right:12px solid rgba(255,255,255,.8);transform:skewX(-28deg);transform-origin:left center}
+
+@media(max-width:760px){.global-site-header{height:74px;padding:0 5vw}.global-site-header .brand img,.global-menu-logo{width:165px}.global-menu{grid-template-columns:1fr}.global-menu-art{display:none}.global-menu-panel{padding:26px 6vw}.global-menu-search{margin-top:42px}.global-menu-links a{font-size:24px}}
