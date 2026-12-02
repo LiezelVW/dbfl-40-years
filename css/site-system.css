@@ -114,3 +114,11 @@
 .office-milestones li.is-active strong,.office-milestones li.is-active span{color:#172027!important}.office-milestones li.is-active:before{width:18px;height:18px;left:-10px;background:#f15a24!important;border:4px solid #fff!important;box-shadow:0 0 0 5px rgba(241,90,36,.24)!important}
 .office-map-pin.is-active{width:26px;height:26px;border:4px solid #fff;background:#f15a24!important;box-shadow:0 0 0 7px rgba(241,90,36,.3),0 10px 28px rgba(22,34,41,.3)!important}
 .office-map-pin.is-active .pin-label{border-top:6px solid #f15a24}.office-map-pin .pin-label a{padding:9px 12px;background:#f15a24;color:#fff!important;letter-spacing:.02em}.office-map-pin .pin-label a:hover,.office-map-pin .pin-label a:focus-visible{background:#45555f;color:#fff!important;text-decoration:none}
+
+
+/* Tighter section rhythm and two-colour project heading */
+.section{padding-top:82px!important;padding-bottom:82px!important}.section-heading{margin-bottom:44px!important}
+.projects.section{background:#fff!important;color:#45555f}.projects .eyebrow{color:#45555f}.projects .eyebrow:before{background:#f15a24}
+.projects-colour-title{max-width:980px}.projects-colour-title span,.projects-colour-title em{display:block;font-style:normal}.projects-colour-title span{color:#f15a24}.projects-colour-title em{color:#45555f}
+.office-journey.section{padding-top:76px!important;padding-bottom:76px!important}.archive-section.section{padding-top:72px!important;padding-bottom:72px!important}.projects.section{padding-top:76px!important;padding-bottom:76px!important}.people-refresh.section{padding-top:76px!important}
+@media(max-width:760px){.section{padding-top:58px!important;padding-bottom:58px!important}.section-heading{margin-bottom:34px!important}.office-journey.section,.archive-section.section,.projects.section,.people-refresh.section{padding-top:56px!important;padding-bottom:56px!important}}
