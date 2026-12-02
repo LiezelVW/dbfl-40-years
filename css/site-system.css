@@ -47,3 +47,14 @@
 .slide-content>.eyebrow:after,.hero-copy>.eyebrow:after,.about-hero .about-kicker:after,.careers-hero .careers-kicker:after,.contact-hero .eyebrow:after,.values-hero .about-kicker:after,.site-hero .kicker:after,.page-hero .kicker:after,.intro>.eyebrow:after,.hero-copy>p:first-child:after,.eyebrow.dark:after{content:none!important;display:none!important}
 .timeline-section{background:#f2f3f1!important}
 .timeline-section .interactive-timeline{position:relative}
+
+
+/* DBFL brand grey timeline */
+.timeline-section{background:#45555f!important;color:#fff}
+.timeline-section .section-heading h2{color:#fff}
+.timeline-section .section-heading .body-copy{color:#e2e7e9}
+.timeline-section .eyebrow.dark{color:#fff}
+.timeline-section .timeline-years{border-color:rgba(255,255,255,.32)}
+.timeline-section .timeline-year{color:#ff7a4a}
+.timeline-section .timeline-year:before{border-color:rgba(255,255,255,.55);background:#45555f}
+.timeline-section .timeline-year.is-active{color:#fff}
