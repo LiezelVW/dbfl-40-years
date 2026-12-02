@@ -93,3 +93,17 @@
 /* The same supplied anniversary artwork is used on the approved homepage menu. */
 .mobile-nav:before{content:"";position:absolute;z-index:0;inset:12% 2% 8% auto;width:52%;background:url("../assets/images/dbfl-40-celebrating.webp") center/contain no-repeat;opacity:.16;pointer-events:none}.mobile-nav>*{position:relative;z-index:1}
 @media(max-width:760px){.global-menu-panel{padding:22px 6vw}.global-menu-content{padding-top:35px}.global-menu-links{padding-left:12px}.global-menu-links a{font-size:19px;line-height:1.35}.global-anniversary-links{margin-top:24px;padding:18px}.global-anniversary-links div{grid-template-columns:1fr}.global-menu-art,.mobile-nav:before{display:none}}
+
+
+/* Restored DBFL-grey editorial cards */
+.history-themes{gap:22px}.history-themes article{padding:30px 32px;background:#45555f;color:#fff}.history-themes article span{color:#f15a24}.history-themes article h3{color:#fff}.history-themes article p{color:#e5eaec}
+.project-card{background:#45555f!important}.project-card>div{min-height:210px;background:#45555f!important;color:#fff;transition:background .25s ease}.project-card>div h3,.project-card>div p{color:#fff}.project-card>div span{color:#ff8a61}.project-card:hover>div,.project-card:focus-within>div{background:#f15a24!important}.project-card:hover>div span,.project-card:focus-within>div span{color:#fff}.project-card a{color:inherit}.project-card a:hover,.project-card a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
+
+/* Google-map-style office cards and strong selected markers */
+.office-map-pin{width:20px;height:20px;border:3px solid #fff;background:#45555f;box-shadow:0 0 0 2px rgba(69,85,95,.35)}
+.office-map-pin.is-active{z-index:8;border-color:#fff;background:#f15a24;box-shadow:0 0 0 7px rgba(241,90,36,.2),0 8px 24px rgba(22,34,41,.24)}
+.office-map-pin .pin-label{left:28px;top:50%;display:grid;grid-template-columns:104px 1fr;width:300px;min-width:0;padding:0;overflow:hidden;border:0;border-radius:0;background:#fff;box-shadow:0 16px 38px rgba(25,36,43,.22);opacity:0;visibility:hidden;pointer-events:none;transform:translate(8px,-50%);transition:opacity .2s,transform .2s,visibility .2s}
+.office-map-pin.is-active .pin-label{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%)}
+.office-map-pin .pin-label img{width:104px;height:100%;min-height:154px;object-fit:cover;border-radius:0!important}.office-map-pin .pin-card-copy{display:block;padding:16px;text-align:left}.office-map-pin .pin-label .pin-city{color:#172027;font-size:19px}.office-map-pin .pin-label small{margin-top:2px;color:#68757d;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.office-map-pin .pin-label address{margin:12px 0 10px;color:#45555f;font:500 11px/1.5 "Montserrat",Arial,sans-serif}.office-map-pin .pin-label a{display:inline-block;color:#f15a24;font-size:11px;font-weight:800;text-decoration:none}.office-map-pin .pin-label a:hover,.office-map-pin .pin-label a:focus-visible{color:#45555f;text-decoration:underline;text-underline-offset:3px}
+.office-map-pin.pin-dublin .pin-label,.office-map-pin.pin-waterford .pin-label{left:auto;right:28px}
+@media(max-width:900px){.office-map-pin .pin-label{grid-template-columns:1fr;width:210px}.office-map-pin .pin-label img{width:100%;height:90px;min-height:0}.office-map-pin.pin-galway .pin-label{left:24px}.office-map-pin.pin-dublin .pin-label,.office-map-pin.pin-waterford .pin-label{right:24px}}
