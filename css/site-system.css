@@ -128,3 +128,10 @@
 .project-mosaic .project-card>div,.project-mosaic .project-card:hover>div,.project-mosaic .project-card:focus-within>div{min-height:0!important;background:transparent!important}
 .project-mosaic .project-card:after{background:linear-gradient(0deg,rgba(18,26,32,.94) 0%,rgba(18,26,32,.52) 38%,rgba(18,26,32,.08) 72%)!important}
 .project-mosaic .project-card:hover .card-meta b,.project-mosaic .project-card:focus-visible .card-meta b{color:#ff8a61!important}
+
+
+/* Smaller, quieter anniversary watermark across every menu */
+.global-menu-art{inset:0 4vw 0 auto;width:34%;opacity:1}.global-menu-art:before{inset:27% 0 23%;width:100%;height:50%;opacity:.085;background-position:center right}
+.mobile-nav:before{inset:25% 4vw 24% auto;width:34%;opacity:.085;background-position:center right}
+@media(max-width:980px){.global-menu-art:before,.mobile-nav:before{opacity:.055}.global-menu-art{width:30%}.mobile-nav:before{width:30%}}
+@media(max-width:760px){.global-menu-art,.mobile-nav:before{display:none}}
