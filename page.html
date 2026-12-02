@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>DBFL Page</title><link rel="icon" type="image/svg+xml" href="assets/logos/favicon-dbfl-40.svg">
   <link rel="stylesheet" href="css/dbfl-site.css">
-</head>
+<link rel="stylesheet" href="css/site-system.css"></head>
 <body>
-  <header class="dbfl-header">
-    <a href="dbfl.html"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL"></a>
-    
+  <header class="global-site-header">
+    <a class="brand" href="index.html" aria-label="DBFL 40 Years home"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL Consulting Engineers — 40 Years"></a>
+    <button class="global-menu-toggle" data-global-menu type="button" aria-label="Open menu" aria-controls="globalMenu" aria-expanded="false"><span>MENU</span><svg viewBox="0 0 36 28" width="36" height="28" fill="none" aria-hidden="true"><path d="M1 5H35M7 14H35M13 23H35" stroke="currentColor" stroke-width="1.5"/></svg></button>
   </header>
   <main id="pageRoot"></main>
   <footer class="dbfl-footer"><img src="assets/logos/dbfl-40-white.svg" alt="DBFL"><p>DBFL website concept for internal review.</p></footer>
@@ -26,5 +26,5 @@
       root.innerHTML=`<section class="page-hero"><p class="kicker">${DBFLContent.escape(page.eyebrow)}</p><h1>${DBFLContent.escape(page.title)}</h1></section><div class="article-wrap"><article class="article-body"><p class="lead">${DBFLContent.escape(page.intro)}</p>${page.body}</article><aside class="article-aside"><p class="kicker">Explore DBFL</p>${data.pages.filter(p=>p.status==='published').map(p=>`<a href="page.html?slug=${encodeURIComponent(p.slug)}">${DBFLContent.escape(p.title)}</a>`).join('')}<a href="index.html">40 Years</a></aside></div>`;
     }
   </script>
-</body>
+<script src="js/global-menu.js"></script></body>
 </html>
