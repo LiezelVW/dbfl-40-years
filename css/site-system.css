@@ -41,3 +41,9 @@
 .founder-story .founder-photo figcaption{padding:18px 22px;font-size:12px;line-height:1.55;letter-spacing:.1em}
 @media(min-width:1200px){.story{grid-template-columns:.68fr 1.32fr;gap:6vw}.founder-story .founder-photo{width:100%}}
 @media(max-width:1050px){.founder-story .founder-photo{margin-top:30px!important}.founder-story .founder-photo img{aspect-ratio:4/3}}
+
+
+/* Simplified section eyebrows and restored timeline surface */
+.slide-content>.eyebrow:after,.hero-copy>.eyebrow:after,.about-hero .about-kicker:after,.careers-hero .careers-kicker:after,.contact-hero .eyebrow:after,.values-hero .about-kicker:after,.site-hero .kicker:after,.page-hero .kicker:after,.intro>.eyebrow:after,.hero-copy>p:first-child:after,.eyebrow.dark:after{content:none!important;display:none!important}
+.timeline-section{background:#f2f3f1!important}
+.timeline-section .interactive-timeline{position:relative}
