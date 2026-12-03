@@ -17,3 +17,4 @@
 .team-group-photo{margin:5px 0 70px;position:relative;overflow:hidden;background:var(--ink)}.team-group-photo img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}.team-group-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:45px 28px 24px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;background:linear-gradient(transparent,rgba(16,25,30,.82))}
 @media(max-width:900px){.team-photo-grid{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:620px){.team-directory-head{display:block}.team-search{margin-top:15px}.team-photo-grid{grid-template-columns:repeat(2,1fr)}}
+\nhtml,body,button,input,select,textarea{font-family:"Montserrat",Arial,sans-serif}\n
