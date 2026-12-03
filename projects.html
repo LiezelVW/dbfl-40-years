@@ -17,47 +17,22 @@
   </header>
 
   <main>
-    <section class="projects-hero">
-      <div class="hero-copy">
-        <p class="eyebrow">Selected work</p>
-        <h1>Engineering that <span>moves forward.</span></h1>
-        <p class="hero-lede">From complex buildings to nationally important infrastructure, our work is shaped by technical rigour, collaboration and a responsibility to create lasting value.</p>
-      </div>
-    </section>
-
-    <section class="projects-intro">
-      <h2>Built around the challenge, not a formula.</h2>
-      <p>Every project begins with a different set of constraints. Our civil, structural and transportation teams work together to uncover the clearest route from ambition to delivery. Explore a first selection of projects below.</p>
+    <section class="projects-banner">
+      <div class="projects-breadcrumb"><a href="index.html">Home</a><span>/</span><strong>Projects</strong></div>
+      <div class="projects-banner-title"><p>See our work</p><h1>Projects</h1></div>
     </section>
 
     <section class="projects-explorer" aria-labelledby="exploreProjects">
-      <div class="project-search-band">
-        <div class="search-band-heading"><span>Find a project</span><p>Search across project name, sector, location, discipline or director.</p></div>
-        <div class="search-field-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.6 15.6 5 5"/></svg>
-          <label class="sr-only" for="projectSearch">Search projects</label>
-          <input class="project-search" id="projectSearch" type="search" placeholder="Search projects, sectors, locations or directors" autocomplete="off">
-          <button class="search-clear" id="searchClear" type="button" aria-label="Clear project search" hidden>Clear</button>
+      <div class="legacy-project-filters">
+        <h2>Sort, filter and search our projects:</h2>
+        <div class="legacy-filter-controls">
+          <label><span>Category</span><select id="categoryFilter"><option value="all">All categories</option><option value="structures">Structures</option><option value="civil">Civil</option><option value="transportation">Transportation</option></select></label>
+          <label><span>Sector</span><select id="sectorFilter"><option value="all">All sectors</option><option value="Commercial &amp; Retail">Commercial &amp; Retail</option><option value="Culture &amp; Conservation">Culture &amp; Conservation</option><option value="Infrastructure">Infrastructure</option><option value="Infrastructure &amp; Active Travel">Infrastructure &amp; Active Travel</option><option value="Public Buildings">Public Buildings</option><option value="Residential">Residential</option><option value="Sport &amp; Leisure">Sport &amp; Leisure</option></select></label>
+          <label class="legacy-search-label"><span>Search</span><span class="legacy-search-wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m15.6 15.6 5 5"/></svg><input class="project-search" id="projectSearch" type="search" placeholder="Search projects" autocomplete="off"><button class="search-clear" id="searchClear" type="button" aria-label="Clear project search" hidden>Clear</button></span></label>
+          <button class="apply-project-filters" id="applyProjectFilters" type="button">Apply filters</button>
         </div>
         <span class="result-count" id="resultCount" aria-live="polite"></span>
       </div>
-      <aside class="filter-panel">
-        <h2 id="exploreProjects">Explore projects</h2>
-        <p>Refine the project selection by engineering discipline or content type.</p>
-        <span class="filter-label">Discipline</span>
-        <div class="filter-buttons" aria-label="Filter projects">
-          <button class="filter-button is-active" data-filter="all" aria-pressed="true">All disciplines</button>
-          <button class="filter-button" data-filter="structures" aria-pressed="false">Structures</button>
-          <button class="filter-button" data-filter="civil" aria-pressed="false">Civil</button>
-          <button class="filter-button" data-filter="transportation" aria-pressed="false">Transportation</button>
-        </div>
-        <span class="filter-label" style="margin-top:24px">Content type</span>
-        <div class="filter-buttons type-buttons" aria-label="Filter by content type">
-          <button class="type-button filter-button is-active" data-type="all" aria-pressed="true">All work</button>
-          <button class="type-button filter-button" data-type="project" aria-pressed="false">Projects</button>
-          <button class="type-button filter-button" data-type="case-study" aria-pressed="false">Case studies</button>
-        </div>
-      </aside>
 
       <div class="project-mosaic" id="projectGrid">
         <button class="project-card" data-id="rosslare" type="button"><img src="https://www.dbfl.ie/wp-content/uploads/2024/06/Rosslare-Image-2-scaled.jpg" alt="Rosslare Europort"><span class="card-number">01</span><div class="card-content"><div class="card-tags"><span>Infrastructure</span><span>Civil</span><span>Structures</span></div><h3>Rosslare Europort</h3><div class="card-meta"><span>Rosslare, Wexford</span><b>Bill Bates · Director</b></div></div></button>
