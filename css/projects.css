@@ -186,3 +186,9 @@ body{background:#45555f}
 .project-mosaic .project-card .card-content{transition:transform .28s ease}.project-mosaic .project-card:hover .card-content,.project-mosaic .project-card:focus-visible .card-content{transform:translateY(-6px)}
 .project-mosaic .project-card:hover img,.project-mosaic .project-card:focus-visible img{transform:scale(1.055)}
 .apply-project-filters{transition:background .2s,color .2s,transform .2s,box-shadow .2s}.apply-project-filters:hover,.apply-project-filters:focus-visible{background:#d94817;color:#fff;transform:translateY(-2px);box-shadow:0 10px 24px rgba(25,34,41,.25)}
+
+
+/* Align project controls and mosaic to the global header grid */
+.projects-banner{padding-left:6vw;padding-right:6vw}.projects-explorer{padding-left:6vw;padding-right:6vw}.legacy-project-filters{width:100%;max-width:none;margin-left:0;margin-right:0;text-align:left}.legacy-project-filters h2{max-width:760px}.legacy-filter-controls{grid-template-columns:minmax(210px,.8fr) minmax(240px,.95fr) minmax(360px,1.8fr) minmax(145px,.65fr);width:100%}.project-mosaic{width:100%;max-width:none;margin-left:0;margin-right:0}
+@media(max-width:1050px){.legacy-filter-controls{grid-template-columns:1fr 1fr}.legacy-filter-controls .legacy-search-label{grid-column:1/-1}.legacy-filter-controls .apply-project-filters{grid-column:2}}
+@media(max-width:650px){.projects-banner,.projects-explorer{padding-left:5vw;padding-right:5vw}.legacy-filter-controls .legacy-search-label,.legacy-filter-controls .apply-project-filters{grid-column:auto}}
