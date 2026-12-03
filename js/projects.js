@@ -10,7 +10,8 @@ const projects=[
 ];
 
 const grid=document.getElementById("projectGrid"),search=document.getElementById("projectSearch"),count=document.getElementById("resultCount"),empty=document.getElementById("emptyState");
-const buttons=[...document.querySelectorAll(".filter-button")];
+const buttons=[...document.querySelectorAll(".filter-button[data-filter]")];
+const clearSearch=document.getElementById("searchClear");
 const sheet=document.getElementById("projectSheet"),panel=sheet.querySelector(".sheet-panel"),closeButton=document.getElementById("sheetClose");
 let active="all",activeType="all",returnFocus=null;
 
@@ -34,7 +35,8 @@ function render(){
   else if(visibleCards.length>=4&&index===1)card.classList.add("layout-narrow");
   else card.classList.add("layout-half");
  });
- count.textContent=`${visible} project${visible===1?"":"s"} shown`;
+ count.textContent=query?`${visible} result${visible===1?"":"s"} for “${search.value.trim()}”`:`${visible} project${visible===1?"":"s"} shown`;
+ clearSearch.hidden=!query;
  empty.hidden=visible!==0;
 }
 buttons.forEach(button=>button.addEventListener("click",()=>{
@@ -48,6 +50,8 @@ document.querySelectorAll(".type-button").forEach(button=>button.addEventListene
  render();
 }));
 search.addEventListener("input",render);
+search.addEventListener("keydown",event=>{if(event.key==="Escape"&&search.value){search.value="";render();}});
+clearSearch.addEventListener("click",()=>{search.value="";render();search.focus();});
 
 let updatesRequest=0;
 function decodeTitle(value){return new DOMParser().parseFromString(value||"","text/html").body.textContent||""}
