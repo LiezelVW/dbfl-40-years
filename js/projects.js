@@ -10,10 +10,10 @@ const projects=[
 ];
 
 const grid=document.getElementById("projectGrid"),search=document.getElementById("projectSearch"),count=document.getElementById("resultCount"),empty=document.getElementById("emptyState");
-const buttons=[...document.querySelectorAll(".filter-button[data-filter]")];
+const categoryFilter=document.getElementById("categoryFilter"),sectorFilter=document.getElementById("sectorFilter"),applyFilters=document.getElementById("applyProjectFilters");
 const clearSearch=document.getElementById("searchClear");
 const sheet=document.getElementById("projectSheet"),panel=sheet.querySelector(".sheet-panel"),closeButton=document.getElementById("sheetClose");
-let active="all",activeType="all",returnFocus=null;
+let active="all",activeSector="all",returnFocus=null;
 
 function render(){
  const query=search.value.trim().toLowerCase();
@@ -21,9 +21,10 @@ function render(){
  grid.querySelectorAll(".project-card").forEach(card=>{
   const project=projects.find(item=>item.id===card.dataset.id);
   const discipline=active==="all"||project.discipline.includes(active);
-  const typeMatch=activeType==="all"||project.type===activeType;
-  const match=typeMatch&&(!query||[project.title,project.sector,project.location,project.director].join(" ").toLowerCase().includes(query));
-  card.hidden=!(discipline&&match);
+  const sectorMatch=activeSector==="all"||project.sector===activeSector;
+  const searchable=[project.title,project.sector,project.location,project.director,...project.discipline].join(" ").toLowerCase();
+  const match=!query||searchable.includes(query);
+  card.hidden=!(discipline&&sectorMatch&&match);
   if(!card.hidden)visible++;
  });
  const visibleCards=[...grid.querySelectorAll(".project-card:not([hidden])")];
@@ -39,16 +40,9 @@ function render(){
  clearSearch.hidden=!query;
  empty.hidden=visible!==0;
 }
-buttons.forEach(button=>button.addEventListener("click",()=>{
- active=button.dataset.filter;
- buttons.forEach(item=>{const selected=item===button;item.classList.toggle("is-active",selected);item.setAttribute("aria-pressed",String(selected))});
- render();
-}));
-document.querySelectorAll(".type-button").forEach(button=>button.addEventListener("click",()=>{
- activeType=button.dataset.type;
- document.querySelectorAll(".type-button").forEach(item=>{const selected=item===button;item.classList.toggle("is-active",selected);item.setAttribute("aria-pressed",String(selected))});
- render();
-}));
+applyFilters.addEventListener("click",()=>{active=categoryFilter.value;activeSector=sectorFilter.value;render();});
+categoryFilter.addEventListener("change",()=>{active=categoryFilter.value;render();});
+sectorFilter.addEventListener("change",()=>{activeSector=sectorFilter.value;render();});
 search.addEventListener("input",render);
 search.addEventListener("keydown",event=>{if(event.key==="Escape"&&search.value){search.value="";render();}});
 clearSearch.addEventListener("click",()=>{search.value="";render();search.focus();});
