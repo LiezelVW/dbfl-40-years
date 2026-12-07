@@ -6,7 +6,7 @@ const projects=[
 {id:"concert-hall",title:"National Concert Hall",image:"https://www.dbfl.ie/wp-content/uploads/2024/06/National-Concert-Hall.jpg",discipline:["civil","structures","transportation"],sector:"Culture & Conservation",type:"project",location:"Earlsfort Terrace, Dublin",status:"In Progress",value:"Public programme",role:"Civil, Transport and Structural Engineers",director:"Colm Doyle",directorRole:"Director · Structures",directorEmail:"colm.doyle@dbfl.ie",directorImage:"assets/images/team/colm-doyle.jpg",updatesQuery:"National Concert Hall",summary:"A complex refurbishment and expansion programme across protected buildings dating from 1865. DBFL is helping retain historic structural fabric while extending design life and delivering new cultural and science spaces."},
 {id:"velodrome",title:"National Velodrome & Badminton Centre",image:"https://www.dbfl.ie/wp-content/uploads/2026/06/NVBC-Web-Banner.jpg",discipline:["civil","structures"],sector:"Sport & Leisure",type:"project",location:"National Sports Campus, Dublin",status:"On Site",value:"Landmark development",role:"Civil and Structural Engineers",director:"Project team to be confirmed",directorRole:"DBFL project leadership",directorEmail:"info@dbfl.ie",updatesQuery:"National Velodrome Badminton Centre",updates:[{title:"Works on The National Velodrome and Badminton Centre",date:"18 June 2026",type:"Project update",url:"https://www.dbfl.ie/works-on-the-national-velodrome-and-badminton-centre/"},{title:"Drone footage captures rapid progress of Dublin Velodrome",type:"Video update",url:"https://www.stickybottle.com/latest-news/video-drone-footage-captures-rapid-progress-of-dublin-velodrome-208620"}],summary:"Ireland’s first purpose-built indoor velodrome is taking shape at the National Sports Campus. In collaboration with Price & Myers, DBFL is providing civil and structural engineering services within the Walls Construction design-and-build team.",video:"https://www.linkedin.com/embed/feed/update/urn%3Ali%3AugcPost%3A7482752368166514690?compact=1"},
 {id:"the-frame",title:"The Frame, Baggot Street",image:"https://www.dbfl.ie/wp-content/uploads/2024/06/The-Frame1.jpg",discipline:["civil","structures","transportation"],sector:"Commercial & Retail",type:"project",location:"Baggot Street, Dublin 2",status:"On Site",value:"€31M",role:"Civil, Transport and Structural Engineers",director:"John Hayes",directorRole:"Director · Structures (Chairman)",directorEmail:"john.hayes@dbfl.ie",directorImage:"assets/images/team/john-hayes.jpg",updatesQuery:"The Frame Baggot Street",summary:"A five-storey flexible office development over two basement levels beside the Grand Canal. Post-tensioned concrete slabs deliver long open spans with limited structural depth, while lower-carbon concrete supports the project’s sustainability targets."},
-{id:"ulster-canal",title:"Ulster Canal Restoration",image:"https://www.dbfl.ie/wp-content/uploads/2024/06/Jons-drone-of-Ulster-Canal.jpg",discipline:["civil","structures","transportation"],sector:"Infrastructure & Active Travel",type:"project",location:"Clones, Co. Monaghan",status:"Ongoing",value:"€20M",role:"Civil, Structural, Transportation and PSDP Design",director:"Bill Bates",directorRole:"Director · Civils",directorEmail:"bill.bates@dbfl.ie",directorImage:"assets/images/team/bill-bates.jpg",updatesQuery:"Ulster Canal",updates:[{title:"Ulster Canal Refurbishment Project",date:"22 June 2024",type:"Project update",url:"https://www.dbfl.ie/ulster-canal-refurbishment-project/"}],summary:"The restoration delivers a new recreational marina, canal waterway, walking and cycling trails, bridges and the Clonfad Aqueduct. Re-use of site-won clay reduced imported material and supported a more efficient construction approach."}
+{id:"ulster-canal",title:"Ulster Canal Restoration",image:"https://www.dbfl.ie/wp-content/uploads/2024/06/Jons-drone-of-Ulster-Canal.jpg",discipline:["civil","structures","transportation"],sector:"Infrastructure & Active Travel",type:"project",location:"Clones, Co. Monaghan",status:"Ongoing",value:"€20M",role:"Civil, Structural, Transportation and PSDP Design",director:"Bill Bates",directorRole:"Director · Civils",directorEmail:"bill.bates@dbfl.ie",directorImage:"assets/images/team/bill-bates.jpg",gallery:[{type:"image",src:"https://www.dbfl.ie/wp-content/uploads/2024/06/Ulster-Canal-Oct24-23.jpg",alt:"Ulster Canal restoration works"},{type:"video",src:"https://player.vimeo.com/video/1019839553?autopause=0&badge=0&byline=0&title=0",title:"Ulster Canal project video"}],updatesQuery:"Ulster Canal",updates:[{title:"Ulster Canal Refurbishment Project",date:"22 June 2024",type:"Project update",url:"https://www.dbfl.ie/ulster-canal-refurbishment-project/"}],summary:"The restoration delivers a new recreational marina, canal waterway, walking and cycling trails, bridges and the Clonfad Aqueduct. Re-use of site-won clay reduced imported material and supported a more efficient construction approach."}
 ];
 
 const grid=document.getElementById("projectGrid"),search=document.getElementById("projectSearch"),count=document.getElementById("resultCount"),empty=document.getElementById("emptyState");
@@ -88,6 +88,34 @@ function projectDetail(project){
  const sustainability=project.sustainability||`DBFL’s approach prioritises efficient structural and civil design, considered material use and durable solutions that support the project’s long-term value. Sustainability measures are coordinated with the full project team from design through delivery.`;
  return {overview,challenges,sustainability};
 }
+function projectMedia(project){
+ const supplied=project.gallery||[];
+ const media=[{type:"image",src:project.image,alt:project.title},...supplied];
+ if(project.video&&!media.some(item=>item.src===project.video))media.push({type:"video",src:project.video,title:`${project.title} project video`});
+ return media.filter((item,index,array)=>item.src&&array.findIndex(other=>other.src===item.src)===index);
+}
+function showGalleryItem(item,index,total){
+ const stage=document.getElementById("sheetGalleryStage");
+ stage.replaceChildren();
+ if(item.type==="video"){
+  const frame=document.createElement("iframe");frame.src=item.src;frame.title=item.title||"Project video";frame.loading="lazy";frame.allow="autoplay; fullscreen; picture-in-picture";frame.allowFullscreen=true;stage.append(frame);
+ }else{
+  const image=document.createElement("img");image.src=item.src;image.alt=item.alt||"";image.loading="lazy";stage.append(image);
+ }
+ document.getElementById("sheetGalleryCount").textContent=`${String(index+1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
+ document.querySelectorAll(".sheet-gallery-thumb").forEach((thumb,thumbIndex)=>{thumb.classList.toggle("is-active",thumbIndex===index);thumb.setAttribute("aria-current",thumbIndex===index?"true":"false")});
+}
+function renderGallery(project){
+ const media=projectMedia(project),gallery=document.getElementById("sheetGallery"),thumbs=document.getElementById("sheetGalleryThumbs");
+ gallery.hidden=!media.length;thumbs.replaceChildren();
+ media.forEach((item,index)=>{
+  const button=document.createElement("button");button.type="button";button.className="sheet-gallery-thumb";button.setAttribute("role","listitem");button.setAttribute("aria-label",`View ${item.type==="video"?"video":`image ${index+1}`}`);
+  if(item.type==="video"){const label=document.createElement("span");label.className="sheet-gallery-video-thumb";label.innerHTML="<b>▶</b><small>Play video</small>";button.append(label)}
+  else{const image=document.createElement("img");image.src=item.src;image.alt="";image.loading="lazy";button.append(image)}
+  button.addEventListener("click",()=>showGalleryItem(item,index,media.length));thumbs.append(button);
+ });
+ showGalleryItem(media[0],0,media.length);
+}
 function openProject(id,trigger,options={}){
  const index=projects.findIndex(item=>item.id===id),p=projects[index]; if(!p)return;
  if(trigger)returnFocus=trigger;
@@ -112,8 +140,9 @@ function openProject(id,trigger,options={}){
  directorImage.src=p.directorImage||"";
  directorImage.alt=p.directorImage?`${p.director} — Project Director`:"";
  const video=document.getElementById("sheetVideo");
- video.hidden=!p.video;
- video.querySelector("iframe").src=p.video||"";
+ video.hidden=true;
+ video.querySelector("iframe").src="";
+ renderGallery(p);
  const previous=projects[(index-1+projects.length)%projects.length],next=projects[(index+1)%projects.length];
  document.getElementById("sheetPreviousTitle").textContent=previous.title;
  document.getElementById("sheetPrevious").dataset.project=previous.id;
@@ -127,7 +156,7 @@ function openProject(id,trigger,options={}){
 }
 function closeProject(options={}){
  sheet.classList.remove("is-open");sheet.setAttribute("aria-hidden","true");document.body.classList.remove("sheet-open");
- document.getElementById("sheetVideo").querySelector("iframe").src="";
+ document.getElementById("sheetVideo").querySelector("iframe").src="";document.getElementById("sheetGalleryStage").replaceChildren();
  if(!options.history&&location.hash.startsWith("#project-"))history.pushState({},"",location.pathname+location.search);
  returnFocus?.focus();
 }
