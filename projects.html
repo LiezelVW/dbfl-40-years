@@ -94,20 +94,47 @@
   </main>
 
   <aside class="project-sheet" id="projectSheet" aria-hidden="true">
-    <div class="sheet-backdrop"></div>
     <article class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
-      <button class="sheet-close" id="sheetClose" type="button" aria-label="Close project"><span>Close</span><b aria-hidden="true">×</b></button>
-      <img class="sheet-image" id="sheetImage" alt="">
+      <header class="sheet-toolbar">
+        <a class="sheet-brand" href="projects.html" aria-label="Back to DBFL projects"><img src="assets/images/dbfl-logo.svg" alt="DBFL Consulting Engineers"></a>
+        <button class="sheet-close" id="sheetClose" type="button" aria-label="Back to projects"><span>Back to projects</span><b aria-hidden="true">×</b></button>
+      </header>
+      <div class="sheet-hero">
+        <img class="sheet-image" id="sheetImage" alt="">
+        <div class="sheet-hero-shade"></div>
+        <div class="sheet-hero-copy">
+          <p class="sheet-kicker" id="sheetSector"></p>
+          <h2 id="sheetTitle"></h2>
+          <p class="sheet-hero-location" id="sheetHeroLocation"></p>
+        </div>
+      </div>
       <div class="sheet-content">
-        <p class="sheet-kicker" id="sheetSector"></p><h2 id="sheetTitle"></h2>
-        <dl class="sheet-facts"><div><dt>Location</dt><dd id="sheetLocation"></dd></div><div><dt>Status</dt><dd id="sheetStatus"></dd></div><div><dt>Value</dt><dd id="sheetValue"></dd></div><div><dt>DBFL’s role</dt><dd id="sheetRole"></dd></div></dl>
-        <p class="sheet-summary" id="sheetSummary"></p>
-        <div class="sheet-director"><img class="sheet-director-image" id="sheetDirectorImage" src="" alt=""><div class="sheet-director-details"><small>Project Director</small><strong id="sheetDirector"></strong><span id="sheetDirectorRole"></span></div><a id="sheetDirectorLink" href="#">Contact director</a></div>
-        <div class="sheet-video" id="sheetVideo" hidden><h3>Construction progress</h3><div class="video-frame"><iframe title="National Velodrome construction progress" loading="lazy" allowfullscreen></iframe></div><p class="video-credit">Drone footage courtesy of Walls Construction, embedded from LinkedIn.</p></div>
+        <dl class="sheet-facts">
+          <div><dt>DBFL’s role</dt><dd id="sheetRole"></dd></div>
+          <div><dt>Value</dt><dd id="sheetValue"></dd></div>
+          <div><dt>Location</dt><dd id="sheetLocation"></dd></div>
+          <div><dt>Status</dt><dd id="sheetStatus"></dd></div>
+        </dl>
+        <div class="sheet-editorial">
+          <main class="sheet-story">
+            <section><p class="sheet-section-label">Project overview</p><h3>The project</h3><div class="sheet-copy" id="sheetOverview"></div></section>
+            <section><p class="sheet-section-label">Engineering response</p><h3>The challenges</h3><div class="sheet-copy" id="sheetChallenges"></div></section>
+            <section><p class="sheet-section-label">Responsible design</p><h3>Sustainable initiatives</h3><div class="sheet-copy" id="sheetSustainability"></div></section>
+          </main>
+          <aside class="sheet-sidebar">
+            <div class="sheet-director"><img class="sheet-director-image" id="sheetDirectorImage" src="" alt=""><div class="sheet-director-details"><small>Project Director</small><strong id="sheetDirector"></strong><span id="sheetDirectorRole"></span></div><a id="sheetDirectorLink" href="#">Contact director</a></div>
+          </aside>
+        </div>
+        <div class="sheet-video" id="sheetVideo" hidden><p class="sheet-section-label">On site</p><h3>Construction progress</h3><div class="video-frame"><iframe title="Project construction progress" loading="lazy" allowfullscreen></iframe></div><p class="video-credit">Project footage embedded from LinkedIn.</p></div>
         <section class="sheet-updates" id="sheetUpdates" aria-labelledby="sheetUpdatesTitle" hidden>
           <div class="sheet-updates-heading"><div><small>News &amp; Insights</small><h3 id="sheetUpdatesTitle">Latest from this project</h3></div><a id="sheetUpdatesAll" href="news.html">View all news</a></div>
           <div class="sheet-updates-list" id="sheetUpdatesList" aria-live="polite"></div>
         </section>
+        <nav class="sheet-project-nav" aria-label="Project navigation">
+          <button type="button" id="sheetPrevious"><small>Previous project</small><strong id="sheetPreviousTitle"></strong></button>
+          <button type="button" class="sheet-all-projects" id="sheetAllProjects">All projects</button>
+          <button type="button" id="sheetNext"><small>Next project</small><strong id="sheetNextTitle"></strong></button>
+        </nav>
       </div>
     </article>
   </aside>
