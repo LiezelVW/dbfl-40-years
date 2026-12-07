@@ -186,6 +186,15 @@ const timelineData = {
     archive: 'The company has grown. The principles of accessible leadership, technical responsibility and close client relationships remain.',
     image: 'assets/images/dbfl-team-town-hall-2026.jpg',
     imageLabel: 'The DBFL team at the 2026 town hall'
+  },
+  2027: {
+    displayYear: '2027',
+    kicker: 'Celebrating 40 years',
+    title: 'Engineering sustainable futures',
+    text: 'DBFL marks four decades of engineering progress—celebrating the people, partnerships and projects that shaped the practice while looking confidently towards the future.',
+    archive: '1987–2027. Forty years of technical responsibility, trusted collaboration and lasting value.',
+    image: 'assets/images/dbfl-40-celebrating.webp',
+    imageLabel: 'DBFL celebrates 40 years'
   }
 };
 
