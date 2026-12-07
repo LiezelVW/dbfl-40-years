@@ -266,3 +266,24 @@ body.sheet-open{overflow:hidden}
  .sheet-project-nav{grid-template-columns:1fr 1fr}.sheet-project-nav .sheet-all-projects{grid-column:1/-1;grid-row:2;border:0;border-top:1px solid #cad1d4;min-height:70px}.sheet-project-nav button{min-height:105px;padding:18px}.sheet-project-nav button:last-child{border-left:1px solid #cad1d4}
 }
 @media (prefers-reduced-motion:reduce){.sheet-panel{transition:none}}
+
+
+/* Project media gallery */
+.sheet-gallery{margin:10px 0 90px;padding:82px 0 0;border-top:1px solid #dfe4e6}
+.sheet-gallery-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:32px}
+.sheet-gallery-heading h3{margin:0;color:#45555f;font:700 clamp(32px,4vw,56px)/1 Montserrat,sans-serif;letter-spacing:-.035em}
+.sheet-gallery-heading>p{margin:0;color:#f15a29;font:700 13px/1 Montserrat,sans-serif;letter-spacing:.12em}
+.sheet-gallery-stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#26333b}
+.sheet-gallery-stage img,.sheet-gallery-stage iframe{display:block;width:100%;height:100%;border:0}
+.sheet-gallery-stage img{object-fit:cover}
+.sheet-gallery-thumbs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,220px);gap:12px;overflow-x:auto;padding:16px 0 8px;scrollbar-color:#f15a29 #dfe4e6}
+.sheet-gallery-thumb{position:relative;aspect-ratio:16/10;padding:0;overflow:hidden;border:0;background:#45555f;cursor:pointer;opacity:.62;transition:opacity .2s,box-shadow .2s,transform .2s}
+.sheet-gallery-thumb:hover,.sheet-gallery-thumb:focus-visible,.sheet-gallery-thumb.is-active{opacity:1;box-shadow:inset 0 -5px 0 #f15a29}
+.sheet-gallery-thumb:hover{transform:translateY(-2px)}
+.sheet-gallery-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.sheet-gallery-video-thumb{display:grid;place-items:center;align-content:center;gap:8px;width:100%;height:100%;color:#fff;background:linear-gradient(135deg,#45555f,#26333b)}
+.sheet-gallery-video-thumb b{display:grid;place-items:center;width:44px;height:44px;padding-left:3px;border:2px solid #f15a29;border-radius:50%;font-size:16px}
+.sheet-gallery-video-thumb small{font:700 11px/1.2 Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:700px){
+ .sheet-gallery{padding-top:58px;margin-bottom:65px}.sheet-gallery-heading{align-items:start}.sheet-gallery-stage{aspect-ratio:4/3}.sheet-gallery-thumbs{grid-auto-columns:125px}
+}
