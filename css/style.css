@@ -352,7 +352,7 @@ body.menu-open{overflow:hidden}
 .people-refresh .section-heading{max-width:980px;margin-bottom:50px}
 .people-refresh .section-heading .body-copy{margin:0;color:#66737c;max-width:760px;font-size:18px;line-height:1.75}
 .people-feature{position:relative;min-height:clamp(470px,57vw,700px);overflow:hidden;background:#2c3942;color:#fff}
-.people-feature-photo{position:absolute;inset:0;background:url('../assets/images/dbfl-team-town-hall-2026.jpg') center 43%/cover no-repeat;transform:scale(1.015)}
+.people-feature-photo{position:absolute;inset:0;background:url('../assets/images/dbfl-team-2026.webp') center 43%/cover no-repeat;transform:scale(1.015)}
 .people-feature:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(20,29,36,.85),rgba(25,34,41,.48) 56%,rgba(20,29,36,.35)),linear-gradient(0deg,rgba(20,29,36,.65),transparent 40%)}
 .people-feature-content{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:inherit;padding:clamp(38px,5vw,86px) clamp(30px,7vw,125px)}
 .people-feature-heading{max-width:800px}
@@ -394,7 +394,7 @@ body.video-open{overflow:hidden}
 .people-feature{width:100%;min-height:100vh;min-height:100svh;isolation:isolate;background:#1a2932}
 .people-feature-photo{
   inset:-1%;
-  background-image:url('../assets/images/why-work-dbfl-walking.jpg'),url('../assets/images/dbfl-team-town-hall-2026.jpg');
+  background-image:url('../assets/images/why-work-dbfl-walking.jpg'),url('../assets/images/dbfl-team-2026.webp');
   background-size:cover;
   background-position:center center;
   filter:saturate(.77) contrast(1.09) brightness(.78);
@@ -569,3 +569,7 @@ body.video-open{overflow:hidden}
   .mobile-nav .overlay-links .nav-submenu a{font-size:16px}
 }
 \nhtml,body,button,input,select,textarea{font-family:"Montserrat",Arial,sans-serif}\n
+
+/* Brighter photographic treatment */
+.slide-shade{background:linear-gradient(90deg,rgba(19,27,34,.68) 0%,rgba(25,34,42,.36) 48%,rgba(20,27,33,.08) 100%)}
+.people-feature:before{background:linear-gradient(90deg,rgba(20,29,36,.58),rgba(25,34,41,.24) 56%,rgba(20,29,36,.12)),linear-gradient(0deg,rgba(20,29,36,.38),transparent 42%)}
