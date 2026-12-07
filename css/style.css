@@ -101,14 +101,15 @@ footer{background:#182128;color:#fff;padding:34px 7vw;display:flex;align-items:c
 .legacy-number:first-child{border-left:1px solid rgba(255,255,255,.28)}
 .legacy-number strong{font-size:clamp(54px,7vw,104px);line-height:.9;letter-spacing:-.07em}
 .legacy-number span{margin-top:18px;text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:700}
-.timeline-years{grid-template-columns:repeat(7,1fr)}
-.timeline-years:before{width:calc(100% / 7)}
+.timeline-years{grid-template-columns:repeat(8,1fr)}
+.timeline-years:before{width:calc(100% / 8)}
 .timeline-years[data-index="1"]:before{transform:translateX(100%)}
 .timeline-years[data-index="2"]:before{transform:translateX(200%)}
 .timeline-years[data-index="3"]:before{transform:translateX(300%)}
 .timeline-years[data-index="4"]:before{transform:translateX(400%)}
 .timeline-years[data-index="5"]:before{transform:translateX(500%)}
 .timeline-years[data-index="6"]:before{transform:translateX(600%)}
+.timeline-years[data-index="7"]:before{transform:translateX(700%)}
 .timeline-year{font-size:clamp(17px,2.15vw,34px)}
 .timeline-panel-year{font-size:clamp(58px,7.5vw,124px);word-break:normal}
 .office-journey{display:grid;grid-template-columns:.9fr 1.1fr;gap:7vw;align-items:center;background:#f0f2f3}
