@@ -126,7 +126,7 @@
 
 /* Projects page: photography-led cards without solid content slabs */
 .project-mosaic .project-card>div,.project-mosaic .project-card:hover>div,.project-mosaic .project-card:focus-within>div{min-height:0!important;background:transparent!important}
-.project-mosaic .project-card:after{background:linear-gradient(0deg,rgba(18,26,32,.94) 0%,rgba(18,26,32,.52) 38%,rgba(18,26,32,.08) 72%)!important}
+.project-mosaic .project-card:after{background:linear-gradient(0deg,rgba(18,26,32,.42) 0%,rgba(18,26,32,.16) 38%,rgba(18,26,32,.02) 72%)!important}
 .project-mosaic .project-card:hover .card-meta b,.project-mosaic .project-card:focus-visible .card-meta b{color:#ff8a61!important}
 
 
