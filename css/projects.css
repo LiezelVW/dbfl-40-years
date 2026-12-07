@@ -192,3 +192,10 @@ body{background:#45555f}
 .projects-banner{padding-left:6vw;padding-right:6vw}.projects-explorer{padding-left:6vw;padding-right:6vw}.legacy-project-filters{width:100%;max-width:none;margin-left:0;margin-right:0;text-align:left}.legacy-project-filters h2{max-width:760px}.legacy-filter-controls{grid-template-columns:minmax(210px,.8fr) minmax(240px,.95fr) minmax(360px,1.8fr) minmax(145px,.65fr);width:100%}.project-mosaic{width:100%;max-width:none;margin-left:0;margin-right:0}
 @media(max-width:1050px){.legacy-filter-controls{grid-template-columns:1fr 1fr}.legacy-filter-controls .legacy-search-label{grid-column:1/-1}.legacy-filter-controls .apply-project-filters{grid-column:2}}
 @media(max-width:650px){.projects-banner,.projects-explorer{padding-left:5vw;padding-right:5vw}.legacy-filter-controls .legacy-search-label,.legacy-filter-controls .apply-project-filters{grid-column:auto}}
+
+
+/* Lighter project photography overlays */
+.projects-banner{background:linear-gradient(90deg,rgba(32,43,50,.08),rgba(22,28,32,.20)),url("../assets/images/hero-rosslare.jpg") center 48%/cover}
+.project-mosaic .project-card:after{background:linear-gradient(180deg,rgba(18,26,32,.26),rgba(18,26,32,.01) 58%,rgba(18,26,32,.14))!important}
+.project-mosaic .project-card:first-child:after{background:rgba(241,90,36,.58)!important}
+.project-mosaic .project-card:hover:after,.project-mosaic .project-card:focus-visible:after{background:rgba(241,90,36,.72)!important}
