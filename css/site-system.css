@@ -1,0 +1,137 @@
+:root{--dbfl-orange:#f15a24;--dbfl-slate:#253139;--dbfl-white:#fff}
+
+/* Shared DBFL anniversary header */
+.global-site-header{position:absolute;z-index:90;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 6vw;background:linear-gradient(180deg,rgba(18,26,32,.38),transparent);color:#fff}
+.global-site-header .brand{display:block}.global-site-header .brand img{display:block;width:205px;height:auto}
+.global-menu-toggle{display:inline-flex;align-items:center;gap:14px;padding:12px 0;border:0;background:transparent;color:#fff;font-family:"Montserrat",Arial,sans-serif;font-size:12px;font-weight:800;letter-spacing:.13em;cursor:pointer}
+.global-menu-toggle svg{width:36px;height:28px;transition:transform .25s}.global-menu-toggle:hover svg,.global-menu-toggle:focus-visible svg{transform:translateX(-4px)}.global-menu-toggle:focus-visible{outline:2px solid var(--dbfl-orange);outline-offset:7px}
+
+/* Shared full-screen menu for pages outside the main anniversary shell */
+.global-menu{position:fixed;z-index:1000;inset:0;display:grid;grid-template-columns:minmax(320px,.9fr) 1.1fr;background:#37464f;color:#fff;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
+.global-menu.is-open{visibility:visible;opacity:1}.global-menu-panel{display:flex;min-height:100vh;flex-direction:column;padding:38px 6vw;background:#2d3b44}.global-menu-top{display:flex;align-items:center;justify-content:space-between}.global-menu-logo{width:205px}.global-menu-close{display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#fff;font:800 12px "Montserrat",Arial,sans-serif;letter-spacing:.12em;cursor:pointer}.global-menu-close b{font-size:35px;font-weight:300;line-height:1}.global-menu-search{margin:50px 0 34px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.28);color:#cbd3d7;font-size:13px;letter-spacing:.08em;text-transform:uppercase}.global-menu-links{display:flex;flex-direction:column;align-items:flex-start;gap:18px}.global-menu-links a{position:relative;padding:5px 0;color:#fff;font-size:clamp(23px,2.4vw,36px);font-weight:700;letter-spacing:-.03em}.global-menu-links a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--dbfl-orange);transition:right .25s}.global-menu-links a:hover:after,.global-menu-links a:focus-visible:after{right:0}.global-menu-art{position:relative;overflow:hidden;background:linear-gradient(145deg,#253139,#53646e)}.global-menu-art:before{content:"40";position:absolute;right:-.06em;bottom:-.2em;color:rgba(255,255,255,.055);font-size:min(42vw,650px);font-weight:800;letter-spacing:-.13em}.global-menu-art:after{content:"Engineering Sustainable Futures";position:absolute;right:6vw;bottom:54px;color:#ff936b;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+
+/* Orange/white display hierarchy */
+.hero-orange,.hero-copy h1 span,.site-hero h1 span,.hero-copy h1 .accent,.about-hero h1 span,.careers-hero h1 span,.contact-hero h1 span,.values-hero h1 em,.intro h1 span{color:var(--dbfl-orange)!important;font-style:normal}
+.hero h1,.site-hero h1,.projects-hero h1,.about-hero h1,.careers-hero h1,.contact-hero h1,.values-hero h1,.intro h1,.page-hero h1{letter-spacing:-.06em}
+
+/* Ruled mini-heading / eyebrow */
+.slide-content>.eyebrow,.hero-copy>.eyebrow,.about-hero .about-kicker,.careers-hero .careers-kicker,.contact-hero .eyebrow,.values-hero .about-kicker,.site-hero .kicker,.page-hero .kicker,.intro>.eyebrow,.hero-copy>p:first-child{display:flex;align-items:center;gap:13px;width:min(100%,520px);font-size:11px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.slide-content>.eyebrow:before,.hero-copy>.eyebrow:before,.about-hero .about-kicker:before,.careers-hero .careers-kicker:before,.contact-hero .eyebrow:before,.values-hero .about-kicker:before,.site-hero .kicker:before,.page-hero .kicker:before,.intro>.eyebrow:before,.hero-copy>p:first-child:before{content:"";flex:0 0 42px;height:2px;background:var(--dbfl-orange)}
+.slide-content>.eyebrow:after,.hero-copy>.eyebrow:after,.about-hero .about-kicker:after,.careers-hero .careers-kicker:after,.contact-hero .eyebrow:after,.values-hero .about-kicker:after,.site-hero .kicker:after,.page-hero .kicker:after,.intro>.eyebrow:after,.hero-copy>p:first-child:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.38)}
+.projects-hero .eyebrow:after{background:rgba(255,255,255,.38)}
+.about-hero .about-kicker,.careers-hero .careers-kicker,.contact-hero .eyebrow,.values-hero .about-kicker{color:#fff}
+
+/* Small geometric signature beneath hero copy */
+.projects-hero .hero-copy:after,.about-hero>div:after,.careers-hero>div:after,.contact-hero>div:after,.values-hero .vh-copy:after,.site-hero>div:after,.hero .hero-copy:after{content:"";display:block;width:78px;height:12px;margin-top:30px;border-left:38px solid var(--dbfl-orange);border-right:12px solid rgba(255,255,255,.8);transform:skewX(-28deg);transform-origin:left center}
+
+@media(max-width:760px){.global-site-header{height:74px;padding:0 5vw}.global-site-header .brand img,.global-menu-logo{width:165px}.global-menu{grid-template-columns:1fr}.global-menu-art{display:none}.global-menu-panel{padding:26px 6vw}.global-menu-search{margin-top:42px}.global-menu-links a{font-size:24px}}
+
+
+/* Orange display accents across internal sections */
+.history-stat strong,.story-year,.section-number,.timeline-year,.stat-number{color:var(--dbfl-orange)!important}
+.history-intro-copy h2,.projects-intro h2,.about-block h2,.career-section>h2,.contact-body h2,.content-section .section-head h2,.page-hero h1{color:var(--dbfl-orange)}
+.history-stat{position:relative}.history-stat:after{content:"";position:absolute;left:0;bottom:-18px;width:92px;height:5px;background:var(--dbfl-orange)}
+.eyebrow.dark{display:flex;align-items:center;gap:12px;color:#172027}.eyebrow.dark:before{content:"";width:38px;height:2px;background:var(--dbfl-orange)}.eyebrow.dark:after{content:"";flex:1;max-width:140px;height:1px;background:#cbd1d4}
+
+
+/* Founders photograph: larger rectangular editorial treatment */
+.founder-story{display:block!important}
+.founder-story .founder-photo{display:block;width:100%;max-width:none;margin:42px 0 0!important;background:#253139}
+.founder-story .founder-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center 28%;border-radius:0!important}
+.founder-story .founder-photo figcaption{padding:18px 22px;font-size:12px;line-height:1.55;letter-spacing:.1em}
+@media(min-width:1200px){.story{grid-template-columns:.68fr 1.32fr;gap:6vw}.founder-story .founder-photo{width:100%}}
+@media(max-width:1050px){.founder-story .founder-photo{margin-top:30px!important}.founder-story .founder-photo img{aspect-ratio:4/3}}
+
+
+/* Simplified section eyebrows and restored timeline surface */
+.slide-content>.eyebrow:after,.hero-copy>.eyebrow:after,.about-hero .about-kicker:after,.careers-hero .careers-kicker:after,.contact-hero .eyebrow:after,.values-hero .about-kicker:after,.site-hero .kicker:after,.page-hero .kicker:after,.intro>.eyebrow:after,.hero-copy>p:first-child:after,.eyebrow.dark:after{content:none!important;display:none!important}
+.timeline-section{background:#f2f3f1!important}
+.timeline-section .interactive-timeline{position:relative}
+
+
+/* DBFL brand grey timeline */
+.timeline-section{background:#45555f!important;color:#fff}
+.timeline-section .section-heading h2{color:#fff}
+.timeline-section .section-heading .body-copy{color:#e2e7e9}
+.timeline-section .eyebrow.dark{color:#fff}
+.timeline-section .timeline-years{border-color:rgba(255,255,255,.32)}
+.timeline-section .timeline-year{color:#ff7a4a}
+.timeline-section .timeline-year:before{border-color:rgba(255,255,255,.55);background:#45555f}
+.timeline-section .timeline-year.is-active{color:#fff}
+
+
+/* Geographically corrected office markers */
+.office-map-wrap .pin-dublin{left:69.5%!important;top:52.5%!important}
+.office-map-wrap .pin-waterford{left:58.5%!important;top:76.5%!important}
+.office-map-wrap .pin-cork{left:42%!important;top:85%!important}
+.office-map-wrap .pin-galway{left:31.5%!important;top:53%!important}
+
+
+/* Clean rectangular imagery and corrected story spacing */
+.about-split img,.founder-photo img,.archive-reel img,.project-card img,.quote-panel img{border-radius:0!important}
+.founder-story h2{margin-bottom:28px!important;line-height:1.04}
+.founder-story .body-copy{margin-top:0!important}
+@media(max-width:680px){.founder-story h2{font-size:clamp(38px,12vw,54px);line-height:1.02;margin-bottom:24px!important}}
+
+
+/* Supplied DBFL 40 anniversary artwork in the global menu */
+.global-menu-art:before{content:"";inset:10% 3% 7% 6%;right:auto;bottom:auto;width:91%;height:83%;background:url("../assets/images/dbfl-40-celebrating.webp") center/contain no-repeat;opacity:.18}
+.global-menu-art:after{content:none;display:none}
+
+
+/* Keep every page menu aligned with the approved homepage menu */
+.global-menu{display:block;background:#45555f}
+.global-menu-panel{position:relative;z-index:2;width:100%;min-height:100vh;padding:18px 4.4vw 24px;background:transparent}
+.global-menu-top{align-items:flex-start}.global-menu-logo{width:183px;max-height:60px}
+.global-menu-close{gap:14px;padding:0;font-size:16px}.global-menu-close b{position:relative;width:38px;height:38px;font-size:0}.global-menu-close b:before,.global-menu-close b:after{content:"";position:absolute;top:18px;left:-3px;width:45px;height:2px;background:#fff;transform:rotate(45deg)}.global-menu-close b:after{transform:rotate(-45deg)}
+.global-menu-content{width:min(720px,100%);padding:48px 0 20px}
+.global-menu-search{display:flex;align-items:center;gap:11px;width:min(410px,100%);height:50px;margin:0;padding:0 14px;border:0;border-radius:28px;background:#fff;color:#c5c8ca}
+.global-menu-search span{font-size:27px;line-height:1;transform:rotate(-20deg)}.global-menu-search input{width:100%;border:0;outline:0;background:transparent;color:#45555f;font:700 15px "Montserrat",Arial,sans-serif}.global-menu-search input::placeholder{color:#717e87;opacity:1}
+.global-menu-links{gap:0;margin:20px 0 0;padding-left:44px}.global-menu-links a{padding:9px 0 11px;color:#fff;font-size:clamp(18px,1.7vw,25px);font-weight:750;line-height:1.6}.global-menu-links a:after{height:1px;background:#ffab8b}
+.global-anniversary-links{width:min(720px,100%);margin:28px 0 10px;padding:20px 28px 22px;border:1px solid rgba(255,255,255,.22);border-left:3px solid var(--dbfl-orange);background:rgba(12,27,36,.16)}.global-anniversary-links p{margin:0 0 14px;color:#ffab8b;font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}.global-anniversary-links div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}.global-anniversary-links a{padding:10px 0;border-top:1px solid rgba(255,255,255,.24);color:#f1f4f5;font-size:13px;font-weight:600}
+.global-menu-art{position:absolute;z-index:1;inset:0 0 0 auto;display:block;width:52%;background:transparent;pointer-events:none}.global-menu-art:before{inset:14% 3% 8% 2%;width:95%;height:78%;opacity:.16}
+/* The same supplied anniversary artwork is used on the approved homepage menu. */
+.mobile-nav:before{content:"";position:absolute;z-index:0;inset:12% 2% 8% auto;width:52%;background:url("../assets/images/dbfl-40-celebrating.webp") center/contain no-repeat;opacity:.16;pointer-events:none}.mobile-nav>*{position:relative;z-index:1}
+@media(max-width:760px){.global-menu-panel{padding:22px 6vw}.global-menu-content{padding-top:35px}.global-menu-links{padding-left:12px}.global-menu-links a{font-size:19px;line-height:1.35}.global-anniversary-links{margin-top:24px;padding:18px}.global-anniversary-links div{grid-template-columns:1fr}.global-menu-art,.mobile-nav:before{display:none}}
+
+
+/* Restored DBFL-grey editorial cards */
+.history-themes{gap:22px}.history-themes article{padding:30px 32px;background:#45555f;color:#fff}.history-themes article span{color:#f15a24}.history-themes article h3{color:#fff}.history-themes article p{color:#e5eaec}
+.project-card{background:#45555f!important}.project-card>div{min-height:210px;background:#45555f!important;color:#fff;transition:background .25s ease}.project-card>div h3,.project-card>div p{color:#fff}.project-card>div span{color:#ff8a61}.project-card:hover>div,.project-card:focus-within>div{background:#f15a24!important}.project-card:hover>div span,.project-card:focus-within>div span{color:#fff}.project-card a{color:inherit}.project-card a:hover,.project-card a:focus-visible{color:#fff;text-decoration:underline;text-underline-offset:5px}
+
+/* Google-map-style office cards and strong selected markers */
+.office-map-pin{width:20px;height:20px;border:3px solid #fff;background:#45555f;box-shadow:0 0 0 2px rgba(69,85,95,.35)}
+.office-map-pin.is-active{z-index:8;border-color:#fff;background:#f15a24;box-shadow:0 0 0 7px rgba(241,90,36,.2),0 8px 24px rgba(22,34,41,.24)}
+.office-map-pin .pin-label{left:28px;top:50%;display:grid;grid-template-columns:104px 1fr;width:300px;min-width:0;padding:0;overflow:hidden;border:0;border-radius:0;background:#fff;box-shadow:0 16px 38px rgba(25,36,43,.22);opacity:0;visibility:hidden;pointer-events:none;transform:translate(8px,-50%);transition:opacity .2s,transform .2s,visibility .2s}
+.office-map-pin.is-active .pin-label{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%)}
+.office-map-pin .pin-label img{width:104px;height:100%;min-height:154px;object-fit:cover;border-radius:0!important}.office-map-pin .pin-card-copy{display:block;padding:16px;text-align:left}.office-map-pin .pin-label .pin-city{color:#172027;font-size:19px}.office-map-pin .pin-label small{margin-top:2px;color:#68757d;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.office-map-pin .pin-label address{margin:12px 0 10px;color:#45555f;font:500 11px/1.5 "Montserrat",Arial,sans-serif}.office-map-pin .pin-label a{display:inline-block;color:#f15a24;font-size:11px;font-weight:800;text-decoration:none}.office-map-pin .pin-label a:hover,.office-map-pin .pin-label a:focus-visible{color:#45555f;text-decoration:underline;text-underline-offset:3px}
+.office-map-pin.pin-dublin .pin-label,.office-map-pin.pin-waterford .pin-label{left:auto;right:28px}
+@media(max-width:900px){.office-map-pin .pin-label{grid-template-columns:1fr;width:210px}.office-map-pin .pin-label img{width:100%;height:90px;min-height:0}.office-map-pin.pin-galway .pin-label{left:24px}.office-map-pin.pin-dublin .pin-label,.office-map-pin.pin-waterford .pin-label{right:24px}}
+
+
+/* Stronger orange office-map interaction */
+.office-milestones li.is-active{background:rgba(241,90,36,.13)!important;border-left:5px solid #f15a24;padding-left:23px!important;box-shadow:inset 0 0 0 1px rgba(241,90,36,.08)}
+.office-milestones li.is-active strong,.office-milestones li.is-active span{color:#172027!important}.office-milestones li.is-active:before{width:18px;height:18px;left:-10px;background:#f15a24!important;border:4px solid #fff!important;box-shadow:0 0 0 5px rgba(241,90,36,.24)!important}
+.office-map-pin.is-active{width:26px;height:26px;border:4px solid #fff;background:#f15a24!important;box-shadow:0 0 0 7px rgba(241,90,36,.3),0 10px 28px rgba(22,34,41,.3)!important}
+.office-map-pin.is-active .pin-label{border-top:6px solid #f15a24}.office-map-pin .pin-label a{padding:9px 12px;background:#f15a24;color:#fff!important;letter-spacing:.02em}.office-map-pin .pin-label a:hover,.office-map-pin .pin-label a:focus-visible{background:#45555f;color:#fff!important;text-decoration:none}
+
+
+/* Tighter section rhythm and two-colour project heading */
+.section{padding-top:82px!important;padding-bottom:82px!important}.section-heading{margin-bottom:44px!important}
+.projects.section{background:#fff!important;color:#45555f}.projects .eyebrow{color:#45555f}.projects .eyebrow:before{background:#f15a24}
+.projects-colour-title{max-width:980px}.projects-colour-title span,.projects-colour-title em{display:block;font-style:normal}.projects-colour-title span{color:#f15a24}.projects-colour-title em{color:#45555f}
+.office-journey.section{padding-top:76px!important;padding-bottom:76px!important}.archive-section.section{padding-top:72px!important;padding-bottom:72px!important}.projects.section{padding-top:76px!important;padding-bottom:76px!important}.people-refresh.section{padding-top:76px!important}
+@media(max-width:760px){.section{padding-top:58px!important;padding-bottom:58px!important}.section-heading{margin-bottom:34px!important}.office-journey.section,.archive-section.section,.projects.section,.people-refresh.section{padding-top:56px!important;padding-bottom:56px!important}}
+
+
+/* Projects page: photography-led cards without solid content slabs */
+.project-mosaic .project-card>div,.project-mosaic .project-card:hover>div,.project-mosaic .project-card:focus-within>div{min-height:0!important;background:transparent!important}
+.project-mosaic .project-card:after{background:linear-gradient(0deg,rgba(18,26,32,.94) 0%,rgba(18,26,32,.52) 38%,rgba(18,26,32,.08) 72%)!important}
+.project-mosaic .project-card:hover .card-meta b,.project-mosaic .project-card:focus-visible .card-meta b{color:#ff8a61!important}
+
+
+/* Smaller, quieter anniversary watermark across every menu */
+.global-menu-art{inset:0 4vw 0 auto;width:34%;opacity:1}.global-menu-art:before{inset:27% 0 23%;width:100%;height:50%;opacity:.085;background-position:center right}
+.mobile-nav:before{inset:25% 4vw 24% auto;width:34%;opacity:.085;background-position:center right}
+@media(max-width:980px){.global-menu-art:before,.mobile-nav:before{opacity:.055}.global-menu-art{width:30%}.mobile-nav:before{width:30%}}
+@media(max-width:760px){.global-menu-art,.mobile-nav:before{display:none}}
