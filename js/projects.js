@@ -76,18 +76,34 @@ async function loadProjectUpdates(project){
  }catch(error){if(request===updatesRequest)renderProjectUpdates(fallback)}
 }
 
-function openProject(id,trigger){
- const p=projects.find(item=>item.id===id); if(!p)return;
- returnFocus=trigger;
+function setProjectCopy(id,value){
+ const target=document.getElementById(id);
+ target.replaceChildren();
+ const paragraphs=Array.isArray(value)?value:[value];
+ paragraphs.filter(Boolean).forEach(text=>{const p=document.createElement("p");p.textContent=text;target.append(p)});
+}
+function projectDetail(project){
+ const overview=project.overview||project.summary;
+ const challenges=project.challenges||`Delivering ${project.title} required close coordination across ${project.role.toLowerCase()}, the wider design team and project stakeholders. The engineering response balances performance, buildability and the particular constraints of the ${project.location} setting.`;
+ const sustainability=project.sustainability||`DBFL’s approach prioritises efficient structural and civil design, considered material use and durable solutions that support the project’s long-term value. Sustainability measures are coordinated with the full project team from design through delivery.`;
+ return {overview,challenges,sustainability};
+}
+function openProject(id,trigger,options={}){
+ const index=projects.findIndex(item=>item.id===id),p=projects[index]; if(!p)return;
+ if(trigger)returnFocus=trigger;
+ const detail=projectDetail(p);
  document.getElementById("sheetImage").src=p.image;
  document.getElementById("sheetImage").alt=p.title;
  document.getElementById("sheetSector").textContent=p.sector;
  document.getElementById("sheetTitle").textContent=p.title;
+ document.getElementById("sheetHeroLocation").textContent=p.location;
  document.getElementById("sheetLocation").textContent=p.location;
  document.getElementById("sheetStatus").textContent=p.status;
  document.getElementById("sheetValue").textContent=p.value;
  document.getElementById("sheetRole").textContent=p.role;
- document.getElementById("sheetSummary").textContent=p.summary;
+ setProjectCopy("sheetOverview",detail.overview);
+ setProjectCopy("sheetChallenges",detail.challenges);
+ setProjectCopy("sheetSustainability",detail.sustainability);
  document.getElementById("sheetDirector").textContent=p.director;
  document.getElementById("sheetDirectorRole").textContent=p.directorRole;
  document.getElementById("sheetDirectorLink").href=`mailto:${p.directorEmail}`;
@@ -98,13 +114,31 @@ function openProject(id,trigger){
  const video=document.getElementById("sheetVideo");
  video.hidden=!p.video;
  video.querySelector("iframe").src=p.video||"";
+ const previous=projects[(index-1+projects.length)%projects.length],next=projects[(index+1)%projects.length];
+ document.getElementById("sheetPreviousTitle").textContent=previous.title;
+ document.getElementById("sheetPrevious").dataset.project=previous.id;
+ document.getElementById("sheetNextTitle").textContent=next.title;
+ document.getElementById("sheetNext").dataset.project=next.id;
  loadProjectUpdates(p);
- sheet.classList.add("is-open");sheet.setAttribute("aria-hidden","false");document.body.classList.add("sheet-open");closeButton.focus();
+ sheet.classList.add("is-open");sheet.setAttribute("aria-hidden","false");document.body.classList.add("sheet-open");
+ panel.scrollTop=0;
+ if(!options.history)history.pushState({project:id},"",`#project-${id}`);
+ closeButton.focus();
 }
-function closeProject(){sheet.classList.remove("is-open");sheet.setAttribute("aria-hidden","true");document.body.classList.remove("sheet-open");document.getElementById("sheetVideo").querySelector("iframe").src="";returnFocus?.focus()}
+function closeProject(options={}){
+ sheet.classList.remove("is-open");sheet.setAttribute("aria-hidden","true");document.body.classList.remove("sheet-open");
+ document.getElementById("sheetVideo").querySelector("iframe").src="";
+ if(!options.history&&location.hash.startsWith("#project-"))history.pushState({},"",location.pathname+location.search);
+ returnFocus?.focus();
+}
 grid.querySelectorAll(".project-card").forEach(card=>card.addEventListener("click",()=>openProject(card.dataset.id,card)));
-closeButton.addEventListener("click",closeProject);sheet.querySelector(".sheet-backdrop").addEventListener("click",closeProject);
-document.addEventListener("keydown",event=>{if(event.key==="Escape"&&sheet.classList.contains("is-open"))closeProject();if(event.key==="Tab"&&sheet.classList.contains("is-open")){const focusable=[closeButton,...panel.querySelectorAll("a[href],button:not([disabled])")];const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
+closeButton.addEventListener("click",()=>closeProject());
+document.getElementById("sheetAllProjects").addEventListener("click",()=>closeProject());
+document.getElementById("sheetPrevious").addEventListener("click",event=>openProject(event.currentTarget.dataset.project,null));
+document.getElementById("sheetNext").addEventListener("click",event=>openProject(event.currentTarget.dataset.project,null));
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&sheet.classList.contains("is-open"))closeProject();if(event.key==="Tab"&&sheet.classList.contains("is-open")){const focusable=[...panel.querySelectorAll("a[href],button:not([disabled])")];const first=focusable[0],last=focusable[focusable.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus()}}});
+window.addEventListener("popstate",()=>{const match=location.hash.match(/^#project-(.+)$/);if(match)openProject(match[1],null,{history:true});else if(sheet.classList.contains("is-open"))closeProject({history:true})});
+const initialProject=location.hash.match(/^#project-(.+)$/);if(initialProject)openProject(initialProject[1],null,{history:true});
 render();
 
 const awardsTrack=document.getElementById("awardsTrack");
